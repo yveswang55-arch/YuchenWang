@@ -2,6 +2,10 @@
 
 This is a static personal portfolio site designed for GitHub Pages. Edit `data/profile.js` to update your name, introduction, projects, skills, experience, and contact links.
 
+## Reuse As a Template
+
+This repository can also work as a portfolio template. Fork the repo, update `data/profile.js`, replace the resume and visual assets in `assets/`, and keep the same static GitHub Pages structure. Most personal content is separated from the layout so the template can be adapted without rewriting the HTML.
+
 ## Customize
 
 1. Update name, GitHub, email, LinkedIn, and project links in `data/profile.js` as your profile evolves.

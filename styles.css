@@ -695,7 +695,13 @@ body[data-theme="dark"] .metric-item em {
   border-top: 3px solid var(--line);
 }
 
-.section-heading,
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+}
+
 .intro-section,
 .split-section,
 .contact-section {
@@ -707,10 +713,10 @@ body[data-theme="dark"] .metric-item em {
 
 .section h2 {
   margin: 0;
-  max-width: 760px;
-  font-size: clamp(2.2rem, 5vw, 4.75rem);
+  max-width: 1040px;
+  font-size: clamp(2.15rem, 4.35vw, 4.25rem);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 0.95;
 }
 
 .about-copy {
