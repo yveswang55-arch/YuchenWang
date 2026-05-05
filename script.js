@@ -17,8 +17,16 @@
     sports: "Sports ML",
     marketing: "Marketing",
     causal: "Causal",
-    policy: "Policy"
+    policy: "Policy",
+    data: "Data Systems",
+    health: "Health ML",
+    operations: "Operations",
+    visualization: "Visualization"
   };
+
+  const caseDecks = data.caseDecks || {};
+
+
 
   const isUsableLink = (value) => value && value !== "#";
   const escapeHTML = (value) =>
@@ -303,6 +311,118 @@
     `;
   }
 
+
+  function renderCaseStats(stats) {
+    return (stats || [])
+      .map(
+        (stat) => `
+          <div class="deck-stat">
+            <strong>${escapeHTML(stat.value)}</strong>
+            <span>${escapeHTML(stat.label)}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function renderCaseBars(bars) {
+    return (bars || [])
+      .map(
+        (bar) => `
+          <div class="deck-bar-row">
+            <span>${escapeHTML(bar.label)}</span>
+            <div class="deck-bar-track"><i style="width: ${escapeHTML(bar.value)}"></i></div>
+            <strong>${escapeHTML(bar.value)}</strong>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function renderCaseSlide(slide) {
+    return `
+      <section class="case-slide">
+        <div class="case-slide-number">${escapeHTML(slide.label)}</div>
+        <div class="case-slide-body">
+          <p class="case-slide-kicker">${escapeHTML(slide.title)}</p>
+          <ul>${listItems(slide.items)}</ul>
+        </div>
+        ${
+          slide.sideTitle || slide.sideStats?.length
+            ? `<aside class="case-slide-aside">
+                <h4>${escapeHTML(slide.sideTitle || "Signals")}</h4>
+                <ul>${listItems(slide.sideStats || [])}</ul>
+              </aside>`
+            : ""
+        }
+      </section>
+    `;
+  }
+
+  function renderProjectCase(item, tags) {
+    const deck = caseDecks[item.id] || {};
+    const slides = deck.sections || (item.detailSections || []).map((section, index) => ({
+      label: String(index + 1).padStart(2, "0"),
+      title: section.title,
+      items: section.items || [section.text]
+    }));
+    const stats = deck.stats || [{ value: item.metric, label: "case metric" }];
+    const bars = deck.bars || (item.impact || []).slice(0, 3).map((impact, index) => ({
+      label: impact,
+      value: ["88%", "76%", "64%"][index] || "60%"
+    }));
+    const previewVisual = deck.previewImage
+      ? `<figure class="deck-image-frame">
+          <img src="${escapeHTML(deck.previewImage)}" alt="${escapeHTML(deck.previewAlt || deck.previewTitle || item.name)}">
+        </figure>`
+      : `<div class="deck-bars">${renderCaseBars(bars)}</div>`;
+
+    return `
+      <article class="case-deck">
+        <header class="case-deck-header">
+          <div>
+            <p class="modal-kicker">${escapeHTML(kickerFor("projects", item))}</p>
+            <h2 id="modal-title">${escapeHTML(titleFor("projects", item))}</h2>
+            <p class="modal-summary">${escapeHTML(deck.overview || summaryFor("projects", item))}</p>
+          </div>
+          <div class="case-deck-meta">
+            <span>Case deck</span>
+            <strong>${escapeHTML(item.metric)}</strong>
+          </div>
+        </header>
+
+        <section class="deck-preview">
+          <div class="deck-window-bar">
+            <span></span><span></span><span></span>
+            <strong>${escapeHTML(deck.previewLabel || "Analysis preview")}</strong>
+          </div>
+          <div class="deck-preview-body">
+            <div>
+              <p class="case-slide-kicker">${escapeHTML(deck.previewTitle || "Case preview")}</p>
+              <div class="deck-stat-grid">${renderCaseStats(stats)}</div>
+            </div>
+            ${previewVisual}
+          </div>
+        </section>
+
+        <div class="case-slide-stack">
+          ${slides.map(renderCaseSlide).join("")}
+        </div>
+
+        <footer class="case-deck-footer">
+          <div>
+            <p class="case-slide-kicker">Tools & methods</p>
+            <div class="skill-list">${pills(tags)}</div>
+          </div>
+          <div>
+            <p class="case-slide-kicker">Recruiter takeaway</p>
+            <p>Shows how I frame an ambiguous business problem, build an analytical path, audit model risk, and translate results into decision-ready recommendations.</p>
+          </div>
+        </footer>
+      </article>
+    `;
+  }
+
   function openDetail(kind, index) {
     const item = collections[kind]?.[index];
     if (!item) return;
@@ -310,17 +430,21 @@
     const sections = item.detailSections || fallbackSections(kind, item);
     const tags = tagsFor(kind, item);
     const metric = metricFor(kind, item);
+    const isProjectCase = kind === "projects";
 
-    modalContent.innerHTML = `
-      <p class="modal-kicker">${escapeHTML(kickerFor(kind, item))}</p>
-      <h2 id="modal-title">${escapeHTML(titleFor(kind, item))}</h2>
-      <p class="modal-summary">${escapeHTML(summaryFor(kind, item))}</p>
-      ${metric ? `<div class="modal-metric">${escapeHTML(metric)}</div>` : ""}
-      <div class="modal-sections">
-        ${sections.map(renderSection).join("")}
-      </div>
-      ${tags?.length ? `<div class="modal-tags">${pills(tags)}</div>` : ""}
-    `;
+    modal.classList.toggle("deck-modal", isProjectCase);
+    modalContent.innerHTML = isProjectCase
+      ? renderProjectCase(item, tags)
+      : `
+          <p class="modal-kicker">${escapeHTML(kickerFor(kind, item))}</p>
+          <h2 id="modal-title">${escapeHTML(titleFor(kind, item))}</h2>
+          <p class="modal-summary">${escapeHTML(summaryFor(kind, item))}</p>
+          ${metric ? `<div class="modal-metric">${escapeHTML(metric)}</div>` : ""}
+          <div class="modal-sections">
+            ${sections.map(renderSection).join("")}
+          </div>
+          ${tags?.length ? `<div class="modal-tags">${pills(tags)}</div>` : ""}
+        `;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
@@ -328,6 +452,7 @@
 
   function closeDetail() {
     modal.classList.remove("open");
+    modal.classList.remove("deck-modal");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
     requestAnimationFrame(reveal);

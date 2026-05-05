@@ -12,6 +12,7 @@ This repository can also work as a portfolio template. Fork the repo, update `da
 2. Replace `assets/profile-placeholder.svg` with your own photo, then update the `photo` field in `data/profile.js`.
 3. Add your resume as `assets/resume.pdf`, or change the resume link to a Google Drive, LinkedIn, or PDF URL.
 4. Keep project descriptions focused on problem, technology, and outcome.
+5. For the slide-like case modal, update the matching `caseDecks` entry in `data/profile.js` with overview, metrics, bars, and Problem / Approach / Solution / Outcome sections.
 
 ## Publish With GitHub Pages
 
