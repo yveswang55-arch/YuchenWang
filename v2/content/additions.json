@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": 1,
+  "contract": {
+    "required": [
+      "id",
+      "type",
+      "startDate",
+      "endDate",
+      "locales"
+    ],
+    "id": "Stable, unique string. Keep it unchanged after publishing.",
+    "type": "Collection discriminator: hero | proof | experience | project | capability | background | contact.",
+    "kind": "Optional subtype. Experience drafts use values such as employment, internship, client-practicum, research, leadership, volunteer, or other.",
+    "dates": "Use YYYY, YYYY-MM, YYYY-MM-DD, or null.",
+    "locales": "New experience drafts require complete locales.en and locales.zh fields. The runtime can fall back to reviewed English for legacy or partially localized content.",
+    "experience": "Experience records follow the stricter experience schema: kind, current, and order are required, and dates use YYYY-MM or null.",
+    "hidden": "Optional reviewed migration flag. Set true only on a known stable ID that should remain in source history but not render."
+  },
+  "items": [
+    {
+      "id": "legacy-hero",
+      "type": "hero",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Yuchen Wang",
+          "status": "Emory MSBA candidate connecting business questions, analytical methods, and decision-making",
+          "headline": "Business Analytics Graduate Student | Customer, Market & Decision Analytics",
+          "summary": "I turn customer, operational, financial, and market data into decision-ready analysis through machine learning, causal reasoning, visualization, and clear business storytelling.",
+          "location": "Atlanta, Georgia"
+        },
+        "zh": {
+          "name": "Yuchen Wang",
+          "status": "埃默里大学商业分析硕士在读，致力于连接业务问题、分析方法与业务决策",
+          "headline": "商业分析研究生｜客户、市场与决策分析",
+          "summary": "我运用机器学习、因果推断、数据可视化与清晰的商业表达，将客户、运营、财务和市场数据转化为可执行的决策依据。",
+          "location": "美国佐治亚州亚特兰大"
+        }
+      }
+    },
+    {
+      "id": "legacy-proof-profile-1",
+      "type": "proof",
+      "kind": "signal",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Profile",
+          "value": "Emory MSBA candidate with a B.Econ. background in International Economics and Trade"
+        },
+        "zh": {
+          "label": "个人背景",
+          "value": "埃默里大学商业分析硕士在读，本科主修国际经济与贸易并获经济学学士学位"
+        }
+      }
+    },
+    {
+      "id": "legacy-proof-analytical-stack-2",
+      "type": "proof",
+      "kind": "signal",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Analytical stack",
+          "value": "Python, R, SQL, Stata, Excel, Tableau, AWS, Jupyter, RapidMiner"
+        },
+        "zh": {
+          "label": "分析工具栈",
+          "value": "Python、R、SQL、Stata、Excel、Tableau、AWS、Jupyter、RapidMiner"
+        }
+      }
+    },
+    {
+      "id": "legacy-proof-working-style-3",
+      "type": "proof",
+      "kind": "signal",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Working approach",
+          "value": "Frame the business question, test with data, and communicate decision-ready evidence"
+        },
+        "zh": {
+          "label": "工作方式",
+          "value": "明确业务问题，用数据验证，并将证据转化为决策沟通"
+        }
+      }
+    },
+    {
+      "id": "legacy-stat-undergraduate-credits-completed-1",
+      "type": "proof",
+      "kind": "stat",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Undergraduate credits completed",
+          "value": "166"
+        },
+        "zh": {
+          "label": "本科已修学分",
+          "value": "166"
+        }
+      }
+    },
+    {
+      "id": "legacy-stat-msba-courses-and-bootcamps-listed-2",
+      "type": "proof",
+      "kind": "stat",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "MSBA courses and bootcamps",
+          "value": "20"
+        },
+        "zh": {
+          "label": "商业分析课程与训练营",
+          "value": "20"
+        }
+      }
+    },
+    {
+      "id": "legacy-stat-detailed-case-decks-3",
+      "type": "proof",
+      "kind": "stat",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Detailed case decks",
+          "value": "10"
+        },
+        "zh": {
+          "label": "完整案例项目",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "legacy-stat-professional-analytics-settings-4",
+      "type": "proof",
+      "kind": "stat",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "label": "Applied analytics settings",
+          "value": "3"
+        },
+        "zh": {
+          "label": "分析实践场景",
+          "value": "3"
+        }
+      }
+    },
+    {
+      "id": "legacy-experience-data-analytics-customer-experience-department-1",
+      "type": "experience",
+      "kind": "client-practicum",
+      "startDate": "2025-11",
+      "endDate": null,
+      "current": true,
+      "order": 10,
+      "locales": {
+        "en": {
+          "title": "Customer Experience Analytics Practicum Team Lead",
+          "organization": "Emory University × Delta Air Lines",
+          "summary": "Lead a five-member student analytics team working with Delta analysts and customer experience specialists to translate business objectives into analytical requirements, map 32 survey variables across the travel journey, and communicate weekly modeling progress to stakeholders.",
+          "highlights": [
+            "Lead a five-member student analytics team and coordinate with Delta analysts and customer experience specialists.",
+            "Translated customer experience objectives into analytical requirements and mapped 32 survey variables across pre-flight, in-flight, and post-flight stages.",
+            "Turn weekly modeling progress into stakeholder-ready updates for non-technical audiences."
+          ]
+        },
+        "zh": {
+          "title": "客户体验分析实践项目组长",
+          "organization": "埃默里大学 × 达美航空",
+          "summary": "带领五人学生分析团队，与达美航空分析师及客户体验专家协作，将业务目标转化为分析需求，梳理覆盖出行前、飞行中和出行后的 32 个调研变量，并向利益相关方汇报每周建模进展。",
+          "highlights": [
+            "带领五人学生分析团队，并与达美航空分析师及客户体验专家协调合作。",
+            "将客户体验目标转化为分析需求，梳理覆盖出行前、飞行中和出行后的 32 个调研变量。",
+            "将每周建模进展整理为面向非技术利益相关方的业务更新。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-experience-industry-research-analytics-intern-securities-sales-department-2",
+      "type": "experience",
+      "kind": "internship",
+      "startDate": "2023-06",
+      "endDate": "2023-08",
+      "current": false,
+      "order": 20,
+      "locales": {
+        "en": {
+          "title": "Industry Research & Analytics Intern, Securities Sales Department",
+          "organization": "CITIC Securities Beijing Headquarters",
+          "summary": "Analyzed regulatory policy, macroeconomic trends, and China's internet-sector market data to support sales research and investment strategy discussions.",
+          "highlights": [
+            "Prepared briefing materials on regulations including Private Equity Fund Supervision.",
+            "Synthesized macroeconomic trends in China's private economy and tracked internet-sector market data.",
+            "Identified two to three actionable trends each week for sales research and investment strategy discussions."
+          ]
+        },
+        "zh": {
+          "title": "证券销售部行业研究与分析实习生",
+          "organization": "中信证券北京总部",
+          "summary": "分析监管政策、宏观经济趋势及中国互联网行业市场数据，为销售研究与投资策略讨论提供支持。",
+          "highlights": [
+            "围绕私募投资基金监督管理等监管政策准备合规简报材料。",
+            "梳理中国民营经济的宏观趋势，并跟踪互联网行业市场数据。",
+            "每周提炼 2—3 个可用于销售研究与投资策略讨论的趋势。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-experience-intern-finance-department-3",
+      "type": "experience",
+      "kind": "internship",
+      "startDate": "2022-06",
+      "endDate": "2022-08",
+      "current": false,
+      "order": 30,
+      "locales": {
+        "en": {
+          "title": "Finance Department Intern",
+          "organization": "China Railway Asset Management Company",
+          "summary": "Used SQL to identify financial-statement discrepancies, supported monthly reconciliation, categorized more than 200 financial documents, and proposed reporting adjustments to improve workflow efficiency.",
+          "highlights": [
+            "Used SQL checks to identify discrepancies in financial statements.",
+            "Supported monthly reconciliation and categorized more than 200 financial documents.",
+            "Proposed reporting adjustments to improve workflow efficiency."
+          ]
+        },
+        "zh": {
+          "title": "财务部实习生",
+          "organization": "China Railway Asset Management Company",
+          "summary": "使用 SQL 识别财务报表差异，协助月度对账，分类整理 200 余份财务文件，并提出报表调整建议以提升工作流效率。",
+          "highlights": [
+            "运用 SQL 检查识别财务报表中的数据差异。",
+            "协助月度对账，并分类整理 200 余份财务文件。",
+            "提出报表调整建议以改善工作流效率。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C01",
+      "type": "project",
+      "category": "finance",
+      "featured": true,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "PRSM Small-Business Loan Repayment Prediction",
+          "type": "Finance ML case study",
+          "metric": "999 loans after leakage audit",
+          "description": "Built a leakage-aware modeling workflow to predict whether small-business loans were on track for repayment at month six.",
+          "impact": [
+            "Created PRSM as a month-six repayment progress measure and removed impossible records.",
+            "Audited leakage by excluding repayment-derived variables before modeling.",
+            "Ranked severe repayment risk with a review rule that found 60% of severe loans in the top 20% review group."
+          ],
+          "tech": ["Regression", "Ridge", "Lasso", "DNN", "Logistic Regression", "10-fold CV"]
+        },
+        "zh": {
+          "name": "PRSM 小企业贷款还款预测",
+          "type": "金融机器学习案例",
+          "metric": "数据泄漏审计后保留 999 笔贷款",
+          "description": "构建规避数据泄漏的建模流程，预测小企业贷款在第六个月是否处于按期还款轨道。",
+          "impact": [
+            "将 PRSM 定义为第六个月的还款进度指标，并剔除不可能记录。",
+            "在建模前排除由还款结果衍生的变量，完成数据泄漏审计。",
+            "建立严重还款风险排序规则，在前 20% 的复核组中识别出 60% 的严重风险贷款。"
+          ],
+          "tech": ["回归", "Ridge", "Lasso", "DNN", "逻辑回归", "10 折交叉验证"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "小企业贷款机构需要在第六个月获得早期信号：哪些贷款有望按期还清，哪些需要重点复核？",
+                "PRSM 定义为第六个月已还金额的两倍除以应还总额，从而形成标准化的还款进度指标。"
+              ]
+            },
+            {
+              "title": "数据与建模",
+              "items": [
+                "从 1,000 笔贷款开始，剔除一条 PRSM 大于 2 的不可能记录，最终保留 999 笔可用贷款。",
+                "使用 30 个审批前变量，并排除直接反映还款结果的变量以避免数据泄漏。",
+                "构造收入、工资总额与贷款金额的对数变量，以及佣金率和多信贷账户指标。",
+                "比较 OLS、Ridge、Lasso 与 DNN 模型，实际模型相较基线将误差降低约 27%。"
+              ]
+            },
+            {
+              "title": "决策价值",
+              "items": [
+                "最终嵌套 OLS 模型的 R² 为 0.450，其中经纪商与 ISO 渠道变量带来最大增益。",
+                "严重风险排序准确率达到 0.84，相较随机复核实现 2.7 倍提升。",
+                "建议包括审查表现较弱的经纪渠道、扩大优质渠道，并按预测风险实行分层审批。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "type": "project",
+      "category": "sports",
+      "featured": true,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "NBA Contract Valuation Audit",
+          "type": "Sports analytics case study",
+          "metric": "6,706 player-seasons",
+          "description": "Designed an interpretable, leakage-aware machine learning tool to benchmark NBA player contracts against predicted salary-cap share.",
+          "impact": [
+            "Built a panel dataset from Basketball Reference, HoopsHype, and salary-cap records.",
+            "Identified salary-history leakage with SHAP and rebuilt the feature set.",
+            "Used XGBoost and TreeSHAP to flag overvalued and undervalued contracts."
+          ],
+          "tech": ["XGBoost", "SHAP", "LightGBM", "Random Forest", "Rolling Backtest"]
+        },
+        "zh": {
+          "name": "NBA 球员合同估值审计",
+          "type": "体育分析案例",
+          "metric": "6,706 个球员赛季样本",
+          "description": "设计兼顾可解释性与数据泄漏控制的机器学习工具，以预测工资帽占比为基准评估 NBA 球员合同。",
+          "impact": [
+            "整合 Basketball Reference、HoopsHype 与工资帽记录，构建球员赛季面板数据。",
+            "借助 SHAP 识别薪资历史造成的数据泄漏，并重新设计特征集。",
+            "使用 XGBoost 与 TreeSHAP 标记相对高估和低估的合同。"
+          ],
+          "tech": ["XGBoost", "SHAP", "LightGBM", "随机森林", "滚动回测"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "NBA 球队在工资帽约束下进行长期阵容决策，一份定价失误的合同可能持续数年限制球队灵活性。",
+                "该案例不使用薪资历史，而是基于球员表现特征预测工资帽占比，为球员薪资建立评估基准。"
+              ]
+            },
+            {
+              "title": "数据与控制",
+              "items": [
+                "整合 2010—2025 年共 16 个赛季、1,481 名球员的 6,706 个球员赛季样本。",
+                "初始模型因历史工资帽占比泄漏到目标变量而产生不现实的表现。",
+                "移除薪资历史后，XGBoost 在 2025 年留出集上的 R² 达到 0.771。"
+              ]
+            },
+            {
+              "title": "应用发现",
+              "items": [
+                "2020—2024 年回测的平均 R² 约为 0.737，表明模型具有跨年度稳定性。",
+                "在 2024—25 赛季快船队案例中，本·西蒙斯被标记为相对高估，伊维察·祖巴茨被标记为相对低估。",
+                "该工具定位为决策支持层，而非替代球队管理层的专业判断。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "type": "project",
+      "category": "marketing",
+      "featured": true,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Yelp Restaurant Review Text Analytics",
+          "type": "Marketing analytics case study",
+          "metric": "657K+ Yelp reviews",
+          "description": "Analyzed Philadelphia restaurant reviews to learn what diners discuss and how those topics affect star ratings.",
+          "impact": [
+            "Modeled 657,412 reviews across 5,324 restaurants and 13 cuisine categories.",
+            "Used LDA topics, sentiment, cuisine controls, and cluster-robust regression.",
+            "Found that operational friction topics explained rating damage beyond sentiment alone."
+          ],
+          "tech": ["NLP", "LDA", "Sentiment", "OLS", "Cluster-robust SE", "Text Analytics"]
+        },
+        "zh": {
+          "name": "Yelp 餐厅评论文本分析",
+          "type": "营销分析案例",
+          "metric": "65.7 万余条 Yelp 评论",
+          "description": "分析费城餐厅评论，识别顾客实际讨论的话题，并衡量这些话题对星级评分的影响。",
+          "impact": [
+            "分析 5,324 家餐厅、13 个菜系类别的 657,412 条评论。",
+            "结合 LDA 主题、情感、菜系控制变量与聚类稳健回归开展分析。",
+            "发现运营摩擦相关主题在情感之外仍能解释评分下降。"
+          ],
+          "tech": ["自然语言处理", "LDA", "情感分析", "OLS", "聚类稳健标准误", "文本分析"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "星级均值相近的餐厅可能面对完全不同的客户体验问题。",
+                "项目研究顾客讨论哪些话题、这些话题如何影响评分，以及不同菜系的主要失误模式是否不同。"
+              ]
+            },
+            {
+              "title": "方法",
+              "items": [
+                "处理 2005—2022 年费城 5,324 家餐厅的 657,412 条 Yelp 评论。",
+                "移除 78 个能够直接识别菜系的词语，使主题反映体验问题而非菜系标签。",
+                "拟合 12 主题 LDA 模型，并以情感、主题占比和菜系虚拟变量解释星级评分，采用 80/20 验证。"
+              ]
+            },
+            {
+              "title": "发现",
+              "items": [
+                "在仅使用情感的基础上，主题变量额外贡献 12.2 个百分点的解释力。",
+                "顾客冲突、口味失望与等待时间是影响最显著的负面运营主题。",
+                "建议在星级评分变化前监测主题占比，并优先解决不同菜系特有的服务问题。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "type": "project",
+      "category": "causal",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Causal Roadmap in Healthcare Safety Monitoring",
+          "type": "Causal inference case study",
+          "metric": "2 safety monitoring cases",
+          "description": "Applied the Causal Roadmap to critique two healthcare safety monitoring studies involving drug safety and EHR phenotyping.",
+          "impact": [
+            "Reviewed NSAID versus opioid AKI risk with TMLE, OAL, and cross-fitting.",
+            "Critiqued anaphylaxis phenotyping with Super Learner, NLP, and DAG-guided feature selection.",
+            "Translated methodological strengths and risks into practical recommendations."
+          ],
+          "tech": ["Causal Roadmap", "TMLE", "OAL", "Cross-fitting", "Super Learner", "EHR NLP"]
+        },
+        "zh": {
+          "name": "医疗安全监测中的因果路线图",
+          "type": "因果推断案例",
+          "metric": "2 个安全监测案例",
+          "description": "运用因果路线图评析两项涉及药物安全与电子健康记录表型识别的医疗安全监测研究。",
+          "impact": [
+            "结合 TMLE、OAL 与交叉拟合审查 NSAID 与阿片类药物的急性肾损伤风险比较。",
+            "从 Super Learner、NLP 与 DAG 引导的特征选择角度评析过敏反应表型识别。",
+            "将方法优势与潜在风险转化为可操作的研究建议。"
+          ],
+          "tech": ["因果路线图", "TMLE", "OAL", "交叉拟合", "Super Learner", "EHR NLP"],
+          "detailSections": [
+            {
+              "title": "案例一：药物安全",
+              "items": [
+                "研究一个由 Medicare 与电子健康记录构成的骨关节炎患者队列，比较 NSAID 与阿片类药物的急性肾损伤风险。",
+                "分析聚焦高维混杂、新使用者设计、意向治疗风险差异与 TMLE 模型选择。",
+                "调整后，表面上的急性肾损伤风险差异不再具有统计显著性，说明混杂因素如何影响未经调整的结果。"
+              ]
+            },
+            {
+              "title": "案例二：电子健康记录表型识别",
+              "items": [
+                "评析一项使用结构化电子健康记录变量、NLP 特征与 Super Learner 的过敏反应预测研究。",
+                "重点讨论 DAG 引导的特征选择、结果盲聚类、外部验证、校准和过拟合风险。",
+                "建议扩大标签范围、开展多中心标注、检查校准情况，并更充分地验证因果假设。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "type": "project",
+      "category": "policy",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Beijing-Tianjin-Hebei Policy Impact Study",
+          "type": "Policy analytics project",
+          "metric": "2013–2021 panel data",
+          "description": "Collected and processed environmental and economic data to evaluate the impact of the Beijing-Tianjin-Hebei industrial transfer policy.",
+          "impact": [
+            "Collected regional environmental and economic data from 2013 to 2021.",
+            "Applied Difference-in-Differences modeling and robustness checks.",
+            "Visualized regional outcome differences to explain policy impact."
+          ],
+          "tech": ["Python", "SQL", "Stata", "DID", "R"]
+        },
+        "zh": {
+          "name": "京津冀产业转移政策影响研究",
+          "type": "政策分析项目",
+          "metric": "2013—2021 年面板数据",
+          "description": "收集并处理环境与经济数据，评估京津冀产业转移政策的影响。",
+          "impact": [
+            "收集 2013—2021 年区域环境与经济数据。",
+            "运用双重差分模型并开展稳健性检验。",
+            "通过可视化呈现北京、天津与河北的结果差异，解释政策影响。"
+          ],
+          "tech": ["Python", "SQL", "Stata", "双重差分", "R"],
+          "detailSections": [
+            {
+              "title": "项目范围",
+              "items": [
+                "收集并清洗 2013—2021 年北京、天津与河北的环境和经济面板数据。",
+                "使用 Python 与 SQL 处理建模前的原始数据。"
+              ]
+            },
+            {
+              "title": "建模方法",
+              "items": [
+                "在 Stata 中运用双重差分框架。",
+                "通过安慰剂检验和平行趋势检验考察结果稳健性。",
+                "使用 R 可视化呈现北京、天津与河北之间的结果差异。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "type": "project",
+      "category": "data",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Costco Smart Replenishment Data Architecture",
+          "type": "Data systems case study",
+          "metric": "Hybrid RDBMS + NoSQL + warehouse design",
+          "description": "Designed a backend and analytics architecture for Costco-style replenishment predictions, personalized offers, inventory signals, and member engagement tracking.",
+          "impact": [
+            "Modeled operational tables for members, warehouses, products, inventory, transactions, offers, and replenishment profiles.",
+            "Separated ACID transactional needs from high-growth review and clickstream data using RDBMS, MongoDB, and warehouse layers.",
+            "Designed a star schema and ETL flow for offer engagement, reorder behavior, and category-level performance analysis."
+          ],
+          "tech": ["SQL", "RDBMS", "MongoDB", "HDFS", "Hive", "SparkSQL", "ETL", "Star Schema"]
+        },
+        "zh": {
+          "name": "Costco 智能补货数据架构",
+          "type": "数据系统案例",
+          "metric": "RDBMS + NoSQL + 数据仓库混合架构",
+          "description": "为类似 Costco 的补货预测、个性化优惠、库存信号和会员互动追踪设计后台与分析架构。",
+          "impact": [
+            "为会员、仓库、商品、库存、交易、优惠和补货档案设计运营数据表。",
+            "利用 RDBMS、MongoDB 与数据仓库分层处理 ACID 交易需求及高增长评论和点击流数据。",
+            "为优惠互动、复购行为与品类表现分析设计星型模型和 ETL 流程。"
+          ],
+          "tech": ["SQL", "RDBMS", "MongoDB", "HDFS", "Hive", "SparkSQL", "ETL", "星型模型"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "会员制零售商如何利用购买历史、库存信号与优惠互动来改善补货和个性化促销？",
+                "所设计的应用将智能复购提醒与定向优惠和库存效率相连接。"
+              ]
+            },
+            {
+              "title": "架构设计",
+              "items": [
+                "使用 RDBMS 管理会员、仓库、商品、库存、交易、员工、优惠与补货档案等核心运营数据。",
+                "使用 MongoDB 管理需要灵活模式的半结构化评论与事件数据。",
+                "使用 HDFS、Hive、SparkSQL 与类 Parquet 分析存储支持大规模报表和趋势分析。"
+              ]
+            },
+            {
+              "title": "数据仓库设计",
+              "items": [
+                "以单个会员—商品—渠道—日期为粒度设计 fact_offer_engagement 事实表。",
+                "构建会员、商品、仓库、日期与优惠维度。",
+                "定义消费金额、点击次数、是否兑换与是否复购等度量。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "type": "project",
+      "category": "health",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Diabetes Diagnosis Prediction Workflow",
+          "type": "Health ML case study",
+          "metric": "253K+ CDC BRFSS records",
+          "description": "Built a CRISP-DM classification workflow to predict diabetes or pre-diabetes risk from CDC survey features and support earlier screening decisions.",
+          "impact": [
+            "Used CDC BRFSS data with health metrics, lifestyle variables, and demographic predictors.",
+            "Handled class imbalance with SMOTE and selected features with chi-squared and correlation filters.",
+            "Compared logistic regression, kNN, and decision trees with recall emphasized to reduce missed high-risk cases."
+          ],
+          "tech": ["CRISP-DM", "SMOTE", "Logistic Regression", "kNN", "Decision Tree", "Feature Selection"]
+        },
+        "zh": {
+          "name": "糖尿病诊断预测工作流",
+          "type": "健康机器学习案例",
+          "metric": "25.3 万余条 CDC BRFSS 记录",
+          "description": "基于 CDC 调研特征构建 CRISP-DM 分类流程，预测糖尿病或糖尿病前期风险，为更早筛查提供支持。",
+          "impact": [
+            "使用包含健康指标、生活方式与人口统计预测变量的 CDC BRFSS 数据。",
+            "利用 SMOTE 处理类别不平衡，并通过卡方检验和相关性筛选选择特征。",
+            "比较逻辑回归、kNN 与决策树，并重点关注召回率以减少高风险人群漏判。"
+          ],
+          "tech": ["CRISP-DM", "SMOTE", "逻辑回归", "kNN", "决策树", "特征选择"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "能否利用调查与健康风险因素识别可能患有糖尿病或处于糖尿病前期的人群？",
+                "项目将预测定位为面向临床医生、患者风险工具与公共卫生规划的筛查支持。"
+              ]
+            },
+            {
+              "title": "数据与准备",
+              "items": [
+                "使用 25.3 万余条 CDC 2015 年 BRFSS 记录和 21 个候选特征。",
+                "利用 SMOTE 处理 84% 对 16% 的类别不平衡。",
+                "筛选出高血压、高胆固醇、BMI、吸烟、中风、心脏病、总体健康、行动困难、年龄、教育与收入等预测变量。"
+              ]
+            },
+            {
+              "title": "建模与部署",
+              "items": [
+                "使用精确率、召回率、F 值和 AUC 比较逻辑回归、kNN 与决策树模型。",
+                "考虑到早期疾病识别中假阴性的代价，重点关注召回率。",
+                "提出集成电子病历、面向医生的仪表板、患者风险工具与定期重训练方案。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "type": "project",
+      "category": "operations",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Allies to the Hungry Operations Strategy",
+          "type": "Operations strategy case study",
+          "metric": "4 recommendation pillars",
+          "description": "Developed an operations strategy case for a national hunger-relief organization focused on feeding more people through partner standardization, capacity, donor strategy, and client access.",
+          "impact": [
+            "Identified gaps in service consistency, food stamp education, storage capacity, donor engagement, and client accessibility.",
+            "Recommended targeted building grants and refrigerated storage improvements where capacity constraints limit distribution.",
+            "Built donor and geography recommendations to align monetary support, food supply, and client need."
+          ],
+          "tech": ["Problem Solving", "Operations Strategy", "Segmentation", "Capacity Planning", "Stakeholder Recommendations"]
+        },
+        "zh": {
+          "name": "Allies to the Hungry 运营战略",
+          "type": "运营战略案例",
+          "metric": "4 项建议支柱",
+          "description": "为全国性饥饿救助组织制定运营战略，通过伙伴标准化、能力建设、捐赠者策略与服务可及性帮助更多人。",
+          "impact": [
+            "识别服务一致性、食品券教育、存储能力、捐赠者参与及服务可及性方面的缺口。",
+            "针对配送受限地区建议定向建设资助和冷藏存储能力提升。",
+            "提出捐赠者与地理分配建议，使资金支持、食品供给和服务对象需求更好匹配。"
+          ],
+          "tech": ["问题解决", "运营战略", "细分分析", "产能规划", "利益相关方建议"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "A2H 如何利用现有的食品银行、附属机构、捐赠者与服务对象网络，为更多面临饥饿问题的美国人提供食物？",
+                "分析将广泛的非营利使命转化为可衡量和改进的运营杠杆。"
+              ]
+            },
+            {
+              "title": "问题诊断",
+              "items": [
+                "提供热餐或营养咨询等非杂货服务的附属机构比例不超过 50%。",
+                "许多机构与食品银行的冷藏存储能力不足需求的一半。",
+                "大量食品不安全人群距离最近的食品银行较远，形成服务可及性障碍。"
+              ]
+            },
+            {
+              "title": "建议",
+              "items": [
+                "在统一伙伴服务标准的同时，根据当地需求调整资源配置。",
+                "扩大冷藏存储能力，并将建设资助定向用于提升容量。",
+                "扩大资金捐赠者参与，使捐赠与服务对象需求相匹配，并追踪满意度、使用率与浪费。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "type": "project",
+      "category": "visualization",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "U.S. Airline Delay Tableau Explorer",
+          "type": "Visualization case study",
+          "metric": "Carrier + state delay dashboard",
+          "description": "Built an interactive Tableau dashboard for U.S. airline delay analysis across carriers, states, delay causes, direction, and date filters.",
+          "impact": [
+            "Designed a decision-support dashboard for aviation analysts, airline performance managers, and operational decision-makers.",
+            "Compared carrier volume, average delay minutes, delay cause mix, state-level delay rate, and state-level delay minutes by source.",
+            "Added filters for direction, date, carrier, delay source, and state to support root-cause exploration."
+          ],
+          "tech": ["Tableau", "Dashboard Design", "BTS Data", "Hex Map", "Operational Analytics"]
+        },
+        "zh": {
+          "name": "美国航班延误 Tableau 探索工具",
+          "type": "数据可视化案例",
+          "metric": "航空公司与州级延误仪表板",
+          "description": "构建交互式 Tableau 仪表板，从航空公司、州、延误原因、航向和日期等维度分析美国航班延误。",
+          "impact": [
+            "面向航空分析师、航空公司绩效经理与运营决策者设计决策支持仪表板。",
+            "比较航班量、平均延误分钟、延误原因构成、州级延误率及各来源的州级平均延误时长。",
+            "加入航向、日期、航空公司、延误来源和州筛选器，支持根因探索。"
+          ],
+          "tech": ["Tableau", "仪表板设计", "BTS 数据", "六边形地图", "运营分析"],
+          "detailSections": [
+            {
+              "title": "业务问题",
+              "items": [
+                "哪些航空公司和州面临最高的延误负担，哪些延误来源驱动了这些模式？",
+                "该仪表板面向需要快速比较航空公司表现并定位运营问题的用户。"
+              ]
+            },
+            {
+              "title": "设计",
+              "items": [
+                "使用条形图呈现航空公司航班量与平均延误分钟。",
+                "使用 100% 堆叠条形图比较不同航空公司的延误原因构成。",
+                "使用等面积州级六边形地图展示总体延误率及按延误来源划分的平均延误分钟。"
+              ]
+            },
+            {
+              "title": "交互模型",
+              "items": [
+                "通过航向筛选器切换出发与到达分析。",
+                "通过日期滑块缩小分析时间窗口。",
+                "选择航空公司或州后，仪表板其余部分联动筛选，以支持定向根因分析。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "type": "project",
+      "category": "visualization",
+      "featured": false,
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "name": "Breakfast Basics Visualization Critique",
+          "type": "Visualization critique",
+          "metric": "Chart redesign case",
+          "description": "Critiqued and redesigned a public grocery-price trend chart to improve axis consistency, time spacing, context, and visual credibility.",
+          "impact": [
+            "Diagnosed how uneven y-axis increments, irregular month spacing, and cartoon framing could exaggerate the message.",
+            "Added clearer scale design, data labels, gridlines, and a 12-month average trend reference.",
+            "Explained how limited historical context changes interpretation of a six-month price decline."
+          ],
+          "tech": ["Data Visualization", "Chart Critique", "Line Chart", "Data-Ink Ratio", "Context Design"]
+        },
+        "zh": {
+          "name": "Breakfast Basics 可视化评析",
+          "type": "可视化评析",
+          "metric": "图表重设计案例",
+          "description": "评析并重设计一张公开的食品杂货价格趋势图，提升坐标轴一致性、时间间隔、背景信息与视觉可信度。",
+          "impact": [
+            "诊断纵轴刻度不均、月份间距不规则和卡通边框可能夸大信息的问题。",
+            "加入更清晰的刻度设计、数据标签、网格线与 12 个月平均趋势参照。",
+            "说明有限的历史背景如何影响对六个月价格下降的解读。"
+          ],
+          "tech": ["数据可视化", "图表评析", "折线图", "数据墨水比", "背景设计"],
+          "detailSections": [
+            {
+              "title": "问题",
+              "items": [
+                "原始 Breakfast Basics Index 折线图表达了简单的下降趋势，但设计选择容易让读者过度解读。",
+                "评析重点是该可视化是否支持公平且精确的解释。"
+              ]
+            },
+            {
+              "title": "发现的问题",
+              "items": [
+                "纵轴刻度不一致，增加了比较难度。",
+                "月份间距不均，削弱了时间序列的可读性。",
+                "卡通风格边框降低了数据墨水比，也削弱了图表的分析感。"
+              ]
+            },
+            {
+              "title": "重设计方向",
+              "items": [
+                "使用一致的坐标轴刻度与均匀的月份间距。",
+                "增加数据标签和网格线，支持更精确的阅读。",
+                "加入 12 个月平均线，帮助判断近期下降在更广泛背景下是否具有实际意义。"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-capability-languages-statistical-tools-1",
+      "type": "capability",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "title": "Languages & Statistical Tools",
+          "description": "Tools for data preparation, analysis, statistical modeling, and causal work.",
+          "items": ["Python", "R", "SQL", "MySQL", "PostgreSQL", "Stata", "SPSS", "EViews"]
+        },
+        "zh": {
+          "title": "编程语言与统计工具",
+          "description": "用于数据准备、分析、统计建模与因果研究的工具。",
+          "items": ["Python", "R", "SQL", "MySQL", "PostgreSQL", "Stata", "SPSS", "EViews"]
+        }
+      }
+    },
+    {
+      "id": "legacy-capability-analytics-modeling-2",
+      "type": "capability",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "title": "Analytics & Modeling",
+          "description": "Methods for explanation, prediction, interpretation, and robust decision support.",
+          "items": ["EDA", "Causal Inference", "DID", "Regression", "Machine Learning", "NLP", "LDA", "SHAP", "Robustness Checks"]
+        },
+        "zh": {
+          "title": "分析与建模",
+          "description": "用于解释、预测、模型解读与稳健决策支持的方法。",
+          "items": ["探索性数据分析", "因果推断", "双重差分", "回归", "机器学习", "自然语言处理", "LDA", "SHAP", "稳健性检验"]
+        }
+      }
+    },
+    {
+      "id": "legacy-capability-data-tools-cloud-3",
+      "type": "capability",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "title": "Data Tools & Cloud",
+          "description": "Platforms for notebooks, dashboards, cloud data management, and stakeholder-facing analysis.",
+          "items": ["Excel", "Tableau", "Jupyter", "AWS RDS", "AWS S3", "AWS DynamoDB", "RapidMiner"]
+        },
+        "zh": {
+          "title": "数据工具与云平台",
+          "description": "支持分析笔记本、仪表板、云端数据管理和面向业务方分析的平台。",
+          "items": ["Excel", "Tableau", "Jupyter", "AWS RDS", "AWS S3", "AWS DynamoDB", "RapidMiner"]
+        }
+      }
+    },
+    {
+      "id": "legacy-capability-business-strengths-4",
+      "type": "capability",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "title": "Business Strengths",
+          "description": "Business contexts where I connect analysis with stakeholder decisions.",
+          "items": ["CX Analytics", "Finance Operations", "Securities Research", "Policy Analysis", "Stakeholder Updates", "Executive Storytelling"]
+        },
+        "zh": {
+          "title": "业务能力",
+          "description": "将分析工作与利益相关方决策相连接的业务场景。",
+          "items": ["客户体验分析", "财务运营", "证券研究", "政策分析", "利益相关方沟通", "面向管理层的分析表达"]
+        }
+      }
+    },
+    {
+      "id": "legacy-education-master-of-science-in-business-analytics-1",
+      "type": "background",
+      "kind": "education",
+      "startDate": "2026-12",
+      "endDate": null,
+      "locales": {
+        "en": {
+          "date": "Expected Dec 2026",
+          "title": "Master of Science in Business Analytics",
+          "organization": "Emory University, Goizueta Business School",
+          "location": "Atlanta, Georgia",
+          "details": [
+            "STEM-designated MSBA program.",
+            "Coursework spans statistics, big data, machine learning, visualization, causal inference, marketing analytics, strategy, entrepreneurship, and project management."
+          ]
+        },
+        "zh": {
+          "date": "预计 2026 年 12 月毕业",
+          "title": "商业分析理学硕士",
+          "organization": "埃默里大学戈伊苏埃塔商学院",
+          "location": "美国佐治亚州亚特兰大",
+          "details": [
+            "STEM 认证的商业分析硕士项目。",
+            "课程涵盖统计学、大数据、机器学习、可视化、因果推断、营销分析、战略、创业与项目管理。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-education-bachelor-of-economics-in-international-economics-and-trade-2",
+      "type": "background",
+      "kind": "education",
+      "startDate": "2021",
+      "endDate": "2025",
+      "locales": {
+        "en": {
+          "date": "2021–2025",
+          "title": "Bachelor of Economics in International Economics and Trade",
+          "organization": "Central University of Finance and Economics",
+          "location": "Beijing, China",
+          "details": [
+            "Training in international economics, trade, finance, statistics, econometrics, programming, databases, and data visualization.",
+            "Coursework built the economics and quantitative foundation for analytics work."
+          ]
+        },
+        "zh": {
+          "date": "2021—2025",
+          "title": "国际经济与贸易专业经济学学士",
+          "organization": "中央财经大学",
+          "location": "中国北京",
+          "details": [
+            "系统学习国际经济、贸易、金融、统计、计量经济、编程、数据库与数据可视化。",
+            "课程训练奠定了开展分析工作的经济学与定量基础。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy-leadership-industry-programs-chair-1",
+      "type": "background",
+      "kind": "leadership",
+      "startDate": "2025-09",
+      "endDate": null,
+      "locales": {
+        "en": {
+          "date": "Sep 2025–Present",
+          "title": "Industry & Programs Chair",
+          "organization": "Goizueta Business School Student Leadership Board",
+          "description": "Organize analytics and data science career programming, including a nine-panelist industry event with speakers from Delta Air Lines, Cox Communications, and other industry leaders.",
+          "highlights": ["Industry panel", "AI-focused events", "Career programming"]
+        },
+        "zh": {
+          "date": "2025 年 9 月至今",
+          "title": "行业与项目负责人",
+          "organization": "戈伊苏埃塔商学院学生领导委员会",
+          "description": "组织商业分析与数据科学职业发展活动，包括邀请达美航空、Cox Communications 等行业嘉宾参与的九人圆桌论坛。",
+          "highlights": ["行业论坛", "AI 主题活动", "职业发展项目"]
+        }
+      }
+    },
+    {
+      "id": "legacy-leadership-delta-cx-practicum-team-lead-2",
+      "type": "background",
+      "kind": "leadership",
+      "hidden": true,
+      "startDate": "2025-11",
+      "endDate": null,
+      "locales": {
+        "en": {
+          "date": "Nov 2025–Present",
+          "title": "Delta CX Practicum Team Lead",
+          "organization": "Emory University × Delta Air Lines",
+          "description": "Led a five-member student analytics team, coordinated with Delta analysts and CX specialists, and translated weekly modeling progress into stakeholder-ready business updates.",
+          "highlights": ["Five-member team", "Weekly updates", "CX analytics"]
+        },
+        "zh": {
+          "date": "2025 年 11 月至今",
+          "title": "达美航空客户体验实践项目组长",
+          "organization": "埃默里大学 × 达美航空",
+          "description": "带领五人学生分析团队，与达美航空分析师和客户体验专家协调合作，并将每周建模进展转化为面向利益相关方的业务更新。",
+          "highlights": ["五人团队", "每周进展沟通", "客户体验分析"]
+        }
+      }
+    },
+    {
+      "id": "legacy-leadership-activity-organizer-3",
+      "type": "background",
+      "kind": "leadership",
+      "startDate": "2021",
+      "endDate": "2024",
+      "locales": {
+        "en": {
+          "date": "2021–2024",
+          "title": "Activity Organizer",
+          "organization": "Red Cradle Studio, Event Organization Department",
+          "description": "Initiated and led a school partnership project, organized recurring educational events for primary school students, and coordinated a five-person planning team.",
+          "highlights": ["School partnership", "10+ events per semester", "360+ students reached", "Five-person planning team"]
+        },
+        "zh": {
+          "date": "2021—2024",
+          "title": "活动组织负责人",
+          "organization": "红色摇篮工作室活动组织部",
+          "description": "发起并负责校际合作项目，为小学生持续组织教育活动，并协调五人策划团队。",
+          "highlights": ["校际合作", "每学期 10 余场活动", "覆盖 360 余名学生", "五人策划团队"]
+        }
+      }
+    },
+    {
+      "id": "contact-note",
+      "type": "contact",
+      "kind": "note",
+      "startDate": null,
+      "endDate": null,
+      "locales": {
+        "en": {
+          "text": "I am interested in analytics internships and project opportunities across customer experience, data analytics, strategy, and decision science."
+        },
+        "zh": {
+          "text": "我期待客户体验、数据分析、战略与决策科学方向的实习及项目合作机会。"
+        }
+      }
+    },
+    {
+      "id": "legacy-contact-email-1",
+      "type": "contact",
+      "startDate": null,
+      "endDate": null,
+      "href": "mailto:yuchen.wang2@emory.edu",
+      "locales": {
+        "en": {
+          "label": "Email",
+          "value": "yuchen.wang2@emory.edu"
+        },
+        "zh": {
+          "label": "电子邮箱",
+          "value": "yuchen.wang2@emory.edu"
+        }
+      }
+    },
+    {
+      "id": "legacy-contact-linkedin-2",
+      "type": "contact",
+      "startDate": null,
+      "endDate": null,
+      "href": "https://www.linkedin.com/in/yves-wang5",
+      "locales": {
+        "en": {
+          "label": "LinkedIn",
+          "value": "linkedin.com/in/yves-wang5"
+        },
+        "zh": {
+          "label": "领英",
+          "value": "linkedin.com/in/yves-wang5"
+        }
+      }
+    },
+    {
+      "id": "legacy-contact-resume-3",
+      "type": "contact",
+      "startDate": null,
+      "endDate": null,
+      "href": "../assets/YWang%20RESUME.pdf",
+      "locales": {
+        "en": {
+          "label": "Resume",
+          "value": "PDF resume"
+        },
+        "zh": {
+          "label": "简历",
+          "value": "PDF 简历"
+        }
+      }
+    }
+  ]
+}

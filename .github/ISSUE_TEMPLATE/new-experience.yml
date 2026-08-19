@@ -1,0 +1,165 @@
+name: New bilingual experience draft
+description: Propose an English and Chinese experience record for human review. This does not publish the website.
+title: "[Experience draft] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Draft only / 仅作为草稿
+
+        This form creates a review issue. It does **not** edit content, merge code, or publish the portfolio.
+
+        该表单只会创建一个待审核的 Issue，**不会**自动更新内容、合并代码或发布网站。
+
+  - type: input
+    id: record-id
+    attributes:
+      label: Record ID
+      description: Use lowercase words joined by hyphens. This becomes the stable JSON id.
+      placeholder: delta-cx-practicum
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "Generated JSON content type: `experience`"
+
+  - type: dropdown
+    id: experience-kind
+    attributes:
+      label: Experience kind / 经历类别
+      description: This selection is stored in `kind`; `type` remains `experience`.
+      options:
+        - employment
+        - internship
+        - client-practicum
+        - research
+        - leadership
+        - volunteer
+        - other
+    validations:
+      required: true
+
+  - type: input
+    id: start-date
+    attributes:
+      label: Start month / 开始月份
+      description: Use YYYY-MM.
+      placeholder: "2025-11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: current
+    attributes:
+      label: Is this current? / 目前是否仍在进行？
+      description: Select yes only when the experience has no end month yet.
+      options:
+        - "false / 否"
+        - "true / 是"
+    validations:
+      required: true
+
+  - type: input
+    id: end-date
+    attributes:
+      label: End month / 结束月份
+      description: Use YYYY-MM, or enter null when current is true.
+      placeholder: "2026-05 or null"
+    validations:
+      required: true
+
+  - type: input
+    id: display-order
+    attributes:
+      label: Display order / 排序
+      description: Enter a whole number from 0 to 9999. Lower numbers appear first.
+      placeholder: "100"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## English content"
+
+  - type: input
+    id: en-title
+    attributes:
+      label: English title
+      placeholder: Customer Experience Analytics Practicum Team Lead
+    validations:
+      required: true
+
+  - type: input
+    id: en-organization
+    attributes:
+      label: English organization
+      placeholder: Emory University x Delta Air Lines
+    validations:
+      required: true
+
+  - type: textarea
+    id: en-summary
+    attributes:
+      label: English summary
+      description: Describe the scope, your contribution, and the decision value.
+    validations:
+      required: true
+
+  - type: textarea
+    id: en-highlights
+    attributes:
+      label: English highlights
+      description: Add one evidence-based highlight per line, up to six.
+      placeholder: |
+        Mapped 32 customer journey variables
+        Led a five-member analytics team
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## 中文内容"
+
+  - type: input
+    id: zh-title
+    attributes:
+      label: 中文职位或角色
+      placeholder: 客户体验分析实践项目组长
+    validations:
+      required: true
+
+  - type: input
+    id: zh-organization
+    attributes:
+      label: 中文机构名称
+      placeholder: 埃默里大学 × 达美航空
+    validations:
+      required: true
+
+  - type: textarea
+    id: zh-summary
+    attributes:
+      label: 中文经历概述
+      description: 说明项目背景、你的贡献以及对决策的价值。
+    validations:
+      required: true
+
+  - type: textarea
+    id: zh-highlights
+    attributes:
+      label: 中文关键成果
+      description: 每行一条有证据的成果，最多六条。
+      placeholder: |
+        梳理 32 个客户旅程变量
+        带领 5 人分析团队
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: review-confirmation
+    attributes:
+      label: Review confirmation / 审核确认
+      options:
+        - label: I understand this issue is only a draft and will not automatically publish the portfolio. / 我知道该 Issue 只是草稿，不会自动发布网站。
+          required: true
