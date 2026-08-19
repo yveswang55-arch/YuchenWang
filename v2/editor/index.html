@@ -13,27 +13,36 @@
   </head>
   <body>
     <header class="editor-header">
-      <a class="brand" href="../" aria-label="Return to Portfolio v2">
+      <a class="brand" href="../" aria-label="Return to Portfolio v2" data-ui-aria="header.return">
         <span class="brand-mark" aria-hidden="true">YW</span>
         <span>Portfolio v2</span>
       </a>
-      <span class="draft-badge">Draft only · 仅生成草稿</span>
+      <div class="editor-header__actions">
+        <a class="header-link" href="../manage/" data-ui="header.manage">Edit existing content</a>
+        <div
+          class="locale-switcher"
+          role="group"
+          aria-label="Language selection"
+          data-ui-aria="header.language"
+        >
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <span class="draft-badge" data-ui="header.badge">Draft only</span>
+      </div>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="editor-title">
-        <p class="eyebrow">Experience content workspace</p>
-        <h1 id="editor-title">Write once. Review both languages.</h1>
-        <p class="intro-copy">
-          Create one structured English and Chinese experience record. Everything stays in this
-          browser until you copy or download the JSON; this page cannot publish changes.
-          <span lang="zh-CN">
-            在这里填写一条中英文经历。内容只保留在当前浏览器页面中；除非你主动复制、下载或打开 GitHub 审核页，否则不会发送到任何地方。
-          </span>
+        <p class="eyebrow" data-ui="intro.eyebrow">Experience content workspace</p>
+        <h1 id="editor-title" data-ui="intro.title">Write once. Review both languages.</h1>
+        <p class="intro-copy" data-ui="intro.copy">
+          Create one structured bilingual experience record. Everything stays in this browser
+          until you copy, download, or open a review page. This editor cannot publish changes.
         </p>
         <div class="safety-note" role="note">
-          <strong>No automatic publishing · 不会自动发布</strong>
-          <span>Nothing here can commit code or update the live site. 所有草稿都必须经过人工审核。</span>
+          <strong data-ui="safety.title">No automatic publishing</strong>
+          <span data-ui="safety.copy">Nothing here can commit code or update the live site.</span>
         </div>
       </section>
 
@@ -41,17 +50,17 @@
         <form class="editor-panel" id="experience-form" novalidate>
           <div class="panel-heading">
             <div>
-              <p class="section-label">01 · Structured input</p>
-              <h2>Experience details</h2>
+              <p class="section-label" data-ui="form.section">01 · Structured input</p>
+              <h2 data-ui="form.title">Experience details</h2>
             </div>
-            <p><span aria-hidden="true">*</span> Required / 必填</p>
+            <p><span aria-hidden="true">*</span> <span data-ui="form.required">Required</span></p>
           </div>
 
           <fieldset class="form-section">
-            <legend>Shared fields · 共用信息</legend>
+            <legend data-ui="shared.legend">Shared fields</legend>
             <div class="form-grid two-columns">
               <label class="field" for="experience-id">
-                <span>Record ID <b>*</b></span>
+                <span><span data-ui="field.id">Record ID</span> <b>*</b></span>
                 <input
                   id="experience-id"
                   name="id"
@@ -63,36 +72,43 @@
                   placeholder="delta-cx-practicum"
                   aria-describedby="id-help"
                 >
-                <small id="id-help">Lowercase words joined by hyphens，例如 <code>delta-cx-practicum</code>。</small>
+                <small id="id-help">
+                  <span data-ui="help.id">Use lowercase words joined by hyphens, for example</span>
+                  <code>delta-cx-practicum</code>.
+                </small>
               </label>
 
               <label class="field" for="experience-kind">
-                <span>Experience kind · 经历类别 <b>*</b></span>
+                <span><span data-ui="field.kind">Experience kind</span> <b>*</b></span>
                 <select id="experience-kind" name="kind" required>
-                  <option value="">Select a kind</option>
-                  <option value="employment">Employment · 全职工作</option>
-                  <option value="internship">Internship · 实习</option>
-                  <option value="client-practicum">Client practicum · 客户实践项目</option>
-                  <option value="research">Research · 研究</option>
-                  <option value="leadership">Leadership · 领导力</option>
-                  <option value="volunteer">Volunteer · 志愿者</option>
-                  <option value="other">Other · 其他</option>
+                  <option value="" data-ui="kind.select">Select a kind</option>
+                  <option value="employment" data-ui="kind.employment">Employment</option>
+                  <option value="internship" data-ui="kind.internship">Internship</option>
+                  <option value="client-practicum" data-ui="kind.clientPracticum">Client practicum</option>
+                  <option value="research" data-ui="kind.research">Research</option>
+                  <option value="leadership" data-ui="kind.leadership">Leadership</option>
+                  <option value="volunteer" data-ui="kind.volunteer">Volunteer</option>
+                  <option value="other" data-ui="kind.other">Other</option>
                 </select>
-                <small>JSON content type is always <code>experience</code>，这里仅选择经历类别。</small>
+                <small>
+                  <span data-ui="help.kindBefore">The JSON content type stays</span>
+                  <code>experience</code>;
+                  <span data-ui="help.kindAfter">this field only selects its category.</span>
+                </small>
               </label>
 
               <label class="field" for="start-date">
-                <span>Start month · 开始月份 <b>*</b></span>
+                <span><span data-ui="field.startDate">Start month</span> <b>*</b></span>
                 <input id="start-date" name="startDate" type="month" required>
               </label>
 
               <label class="field" for="end-date">
-                <span>End month · 结束月份 <b>*</b></span>
+                <span><span data-ui="field.endDate">End month</span> <b>*</b></span>
                 <input id="end-date" name="endDate" type="month" required>
               </label>
 
               <label class="field" for="display-order">
-                <span>Display order · 排序 <b>*</b></span>
+                <span><span data-ui="field.order">Display order</span> <b>*</b></span>
                 <input
                   id="display-order"
                   name="order"
@@ -104,130 +120,158 @@
                   required
                   aria-describedby="order-help"
                 >
-                <small id="order-help">Lower numbers appear first；数字越小，展示越靠前。</small>
+                <small id="order-help" data-ui="help.order">Lower numbers appear first.</small>
               </label>
 
               <label class="checkbox-field" for="current-role">
                 <input id="current-role" name="current" type="checkbox">
                 <span>
-                  <strong>Current role · 目前仍在进行</strong>
-                  <small>勾选后无需填写结束月份，系统会将它记录为 <code>null</code>。</small>
+                  <strong data-ui="field.current">This experience is still current</strong>
+                  <small data-ui="help.current">
+                    When selected, the end month is disabled and exported as null.
+                  </small>
                 </span>
               </label>
             </div>
           </fieldset>
 
-          <div class="locale-grid">
-            <fieldset class="form-section locale-section" lang="en">
-              <legend>English</legend>
+          <section class="language-editor" aria-labelledby="language-editor-title">
+            <div class="language-editor__heading">
+              <div>
+                <p class="section-label" data-ui="locale.section">Language content</p>
+                <h3 id="language-editor-title" data-ui="locale.title">English content</h3>
+                <p class="language-help" data-ui="locale.help">
+                  Use the language switch in the header to edit the Chinese version. Your English
+                  input will be preserved.
+                </p>
+              </div>
+              <p class="language-progress" id="language-progress" aria-live="polite">
+                English 0/4 complete. Chinese 0/4 complete; both are required for export.
+              </p>
+            </div>
 
-              <label class="field" for="en-title">
-                <span>Title <b>*</b></span>
-                <input id="en-title" name="enTitle" type="text" maxlength="120" required>
-              </label>
+            <div class="language-panel" data-locale-panel="en" lang="en">
+              <fieldset class="form-section locale-section">
+                <legend data-ui="locale.legend">English fields</legend>
 
-              <label class="field" for="en-organization">
-                <span>Organization <b>*</b></span>
-                <input
-                  id="en-organization"
-                  name="enOrganization"
-                  type="text"
-                  maxlength="160"
-                  required
-                >
-              </label>
+                <label class="field" for="en-title">
+                  <span><span data-ui="locale.field.title">Title</span> <b>*</b></span>
+                  <input id="en-title" name="enTitle" type="text" maxlength="120" required>
+                </label>
 
-              <label class="field" for="en-summary">
-                <span>Summary <b>*</b></span>
-                <textarea
-                  id="en-summary"
-                  name="enSummary"
-                  rows="5"
-                  maxlength="600"
-                  required
-                  placeholder="Describe the scope, your contribution, and the decision value."
-                ></textarea>
-              </label>
+                <label class="field" for="en-organization">
+                  <span><span data-ui="locale.field.organization">Organization</span> <b>*</b></span>
+                  <input
+                    id="en-organization"
+                    name="enOrganization"
+                    type="text"
+                    maxlength="160"
+                    required
+                  >
+                </label>
 
-              <label class="field" for="en-highlights">
-                <span>Highlights <b>*</b></span>
-                <textarea
-                  id="en-highlights"
-                  name="enHighlights"
-                  rows="6"
-                  required
-                  placeholder="One evidence-based highlight per line&#10;Mapped 32 customer journey variables&#10;Led a five-member analytics team"
-                  aria-describedby="en-highlights-help"
-                ></textarea>
-                <small id="en-highlights-help">One item per line, up to six.</small>
-              </label>
-            </fieldset>
+                <label class="field" for="en-summary">
+                  <span><span data-ui="locale.field.summary">Summary</span> <b>*</b></span>
+                  <textarea
+                    id="en-summary"
+                    name="enSummary"
+                    rows="5"
+                    maxlength="600"
+                    required
+                    placeholder="Describe the scope, your contribution, and the decision value."
+                    data-ui-placeholder="locale.placeholder.summary"
+                  ></textarea>
+                </label>
 
-            <fieldset class="form-section locale-section" lang="zh-CN">
-              <legend>中文</legend>
+                <label class="field" for="en-highlights">
+                  <span><span data-ui="locale.field.highlights">Highlights</span> <b>*</b></span>
+                  <textarea
+                    id="en-highlights"
+                    name="enHighlights"
+                    rows="6"
+                    required
+                    placeholder="One evidence-based highlight per line"
+                    data-ui-placeholder="locale.placeholder.highlights"
+                    aria-describedby="en-highlights-help"
+                  ></textarea>
+                  <small id="en-highlights-help" data-ui="locale.help.highlights">
+                    One item per line, up to six.
+                  </small>
+                </label>
+              </fieldset>
+            </div>
 
-              <label class="field" for="zh-title">
-                <span>职位或角色 <b>*</b></span>
-                <input id="zh-title" name="zhTitle" type="text" maxlength="120" required>
-              </label>
+            <div class="language-panel" data-locale-panel="zh" lang="zh-CN" hidden>
+              <fieldset class="form-section locale-section">
+                <legend data-ui="locale.legend">English fields</legend>
 
-              <label class="field" for="zh-organization">
-                <span>机构名称 <b>*</b></span>
-                <input
-                  id="zh-organization"
-                  name="zhOrganization"
-                  type="text"
-                  maxlength="160"
-                  required
-                >
-              </label>
+                <label class="field" for="zh-title">
+                  <span><span data-ui="locale.field.title">Title</span> <b>*</b></span>
+                  <input id="zh-title" name="zhTitle" type="text" maxlength="120" required>
+                </label>
 
-              <label class="field" for="zh-summary">
-                <span>经历概述 <b>*</b></span>
-                <textarea
-                  id="zh-summary"
-                  name="zhSummary"
-                  rows="5"
-                  maxlength="600"
-                  required
-                  placeholder="说明项目背景、你的贡献以及对决策的价值。"
-                ></textarea>
-              </label>
+                <label class="field" for="zh-organization">
+                  <span><span data-ui="locale.field.organization">Organization</span> <b>*</b></span>
+                  <input
+                    id="zh-organization"
+                    name="zhOrganization"
+                    type="text"
+                    maxlength="160"
+                    required
+                  >
+                </label>
 
-              <label class="field" for="zh-highlights">
-                <span>关键成果 <b>*</b></span>
-                <textarea
-                  id="zh-highlights"
-                  name="zhHighlights"
-                  rows="6"
-                  required
-                  placeholder="每行一条有证据的成果&#10;梳理 32 个客户旅程变量&#10;带领 5 人分析团队"
-                  aria-describedby="zh-highlights-help"
-                ></textarea>
-                <small id="zh-highlights-help">每行一条，最多六条。</small>
-              </label>
-            </fieldset>
-          </div>
+                <label class="field" for="zh-summary">
+                  <span><span data-ui="locale.field.summary">Summary</span> <b>*</b></span>
+                  <textarea
+                    id="zh-summary"
+                    name="zhSummary"
+                    rows="5"
+                    maxlength="600"
+                    required
+                    placeholder="Describe the scope, your contribution, and the decision value."
+                    data-ui-placeholder="locale.placeholder.summary"
+                  ></textarea>
+                </label>
+
+                <label class="field" for="zh-highlights">
+                  <span><span data-ui="locale.field.highlights">Highlights</span> <b>*</b></span>
+                  <textarea
+                    id="zh-highlights"
+                    name="zhHighlights"
+                    rows="6"
+                    required
+                    placeholder="One evidence-based highlight per line"
+                    data-ui-placeholder="locale.placeholder.highlights"
+                    aria-describedby="zh-highlights-help"
+                  ></textarea>
+                  <small id="zh-highlights-help" data-ui="locale.help.highlights">
+                    One item per line, up to six.
+                  </small>
+                </label>
+              </fieldset>
+            </div>
+          </section>
         </form>
 
         <aside class="preview-panel" aria-labelledby="preview-title">
           <div class="panel-heading preview-heading">
             <div>
-              <p class="section-label">02 · Live review</p>
-              <h2 id="preview-title">Bilingual preview</h2>
+              <p class="section-label" data-ui="preview.section">02 · Live review</p>
+              <h2 id="preview-title" data-ui="preview.title">English preview</h2>
             </div>
-            <span class="validation-status" id="validation-status" aria-live="polite">Incomplete · 未完成</span>
+            <span class="validation-status" id="validation-status" aria-live="polite">Incomplete</span>
           </div>
 
           <section class="validation-box" aria-labelledby="validation-title">
-            <h3 id="validation-title">Content check · 内容检查</h3>
+            <h3 id="validation-title" data-ui="validation.title">Content check</h3>
             <ul id="validation-list" aria-live="polite">
-              <li>Complete the required fields to create a valid draft. 请先填写所有必填项。</li>
+              <li>Complete the required fields to create a valid draft.</li>
             </ul>
           </section>
 
           <div class="preview-stack">
-            <article class="experience-preview" data-preview-locale="en" lang="en">
+            <article class="experience-preview" data-preview-locale="en" data-locale-preview="en" lang="en">
               <div class="preview-meta">
                 <span data-preview-type>Select a kind</span>
                 <span data-preview-dates>Add dates</span>
@@ -240,7 +284,13 @@
               </ul>
             </article>
 
-            <article class="experience-preview" data-preview-locale="zh" lang="zh-CN">
+            <article
+              class="experience-preview"
+              data-preview-locale="zh"
+              data-locale-preview="zh"
+              lang="zh-CN"
+              hidden
+            >
               <div class="preview-meta">
                 <span data-preview-type>请选择类别</span>
                 <span data-preview-dates>请填写日期</span>
@@ -257,15 +307,15 @@
           <section class="json-section" aria-labelledby="json-title">
             <div class="json-heading">
               <div>
-                <p class="section-label">03 · Portable draft</p>
-                <h3 id="json-title">Structured JSON</h3>
+                <p class="section-label" data-ui="json.section">03 · Portable draft</p>
+                <h3 id="json-title" data-ui="json.title">Structured JSON</h3>
               </div>
               <div class="action-row">
-                <button type="button" class="button secondary" id="copy-json" disabled>
-                  Copy JSON · 复制
+                <button type="button" class="button secondary" id="copy-json" disabled data-ui="json.copy">
+                  Copy JSON
                 </button>
-                <button type="button" class="button secondary" id="download-json" disabled>
-                  Download JSON · 下载
+                <button type="button" class="button secondary" id="download-json" disabled data-ui="json.download">
+                  Download JSON
                 </button>
               </div>
             </div>
@@ -275,38 +325,47 @@
           <section class="review-section" aria-labelledby="review-title">
             <div class="review-heading">
               <div>
-                <p class="section-label">04 · Human handoff</p>
-                <h3 id="review-title">Request GitHub review · 发起人工审核</h3>
+                <p class="section-label" data-ui="review.section">04 · Human handoff</p>
+                <h3 id="review-title" data-ui="review.title">Request GitHub review</h3>
               </div>
-              <span class="review-state" id="review-state" aria-live="polite">
-                Draft incomplete · 草稿未完成
-              </span>
+              <span class="review-state" id="review-state" aria-live="polite">Draft incomplete</span>
             </div>
 
             <div class="next-step" id="next-step" data-state="incomplete">
-              <strong id="next-step-title">Next: finish the required fields · 下一步：完成必填项</strong>
+              <strong id="next-step-title">Next: finish the required fields</strong>
               <p id="next-step-copy">
                 Once the content check passes, you can open a pre-filled GitHub review issue.
-                内容检查通过后，才能生成预填的 GitHub 审核 Issue。
               </p>
             </div>
 
-            <ol class="workflow-steps" aria-label="Draft review workflow · 草稿审核流程">
+            <ol class="workflow-steps" aria-label="Draft review workflow" data-ui-aria="workflow.label">
               <li data-workflow-step="write" data-state="current">
                 <span class="step-number">1</span>
-                <span><strong>Write · 填写</strong><small>Complete both languages · 完成中英文内容</small></span>
+                <span>
+                  <strong data-ui="workflow.write">Write</strong>
+                  <small data-ui="workflow.writeCopy">Complete both language versions</small>
+                </span>
               </li>
               <li data-workflow-step="check">
                 <span class="step-number">2</span>
-                <span><strong>Check · 检查</strong><small>Resolve validation issues · 修正内容问题</small></span>
+                <span>
+                  <strong data-ui="workflow.check">Check</strong>
+                  <small data-ui="workflow.checkCopy">Resolve validation issues</small>
+                </span>
               </li>
               <li data-workflow-step="review">
                 <span class="step-number">3</span>
-                <span><strong>Request review · 发起审核</strong><small>Open and submit the GitHub Issue · 打开并提交 Issue</small></span>
+                <span>
+                  <strong data-ui="workflow.review">Request review</strong>
+                  <small data-ui="workflow.reviewCopy">Open and submit the GitHub issue</small>
+                </span>
               </li>
               <li data-workflow-step="publish">
                 <span class="step-number">4</span>
-                <span><strong>Human approval · 人工确认</strong><small>Review before any site update · 审核后才会更新网站</small></span>
+                <span>
+                  <strong data-ui="workflow.approval">Human approval</strong>
+                  <small data-ui="workflow.approvalCopy">Review before any site update</small>
+                </span>
               </li>
             </ol>
 
@@ -316,13 +375,13 @@
               id="create-review-issue"
               aria-describedby="review-help"
               disabled
+              data-ui="review.button"
             >
-              Create GitHub review issue · 创建审核 Issue
+              Create GitHub review issue
             </button>
-            <p class="review-help" id="review-help">
+            <p class="review-help" id="review-help" data-ui="review.help">
               This opens GitHub with a safely pre-filled title and draft body. You still choose
-              whether to submit it; submitting an Issue does not publish the website.
-              此按钮只会打开预填页面，仍需由你确认提交；创建 Issue 也不会直接更新网站。
+              whether to submit it, and submitting an issue does not publish the website.
             </p>
             <p class="action-message" id="action-message" aria-live="polite"></p>
           </section>
@@ -331,7 +390,7 @@
     </main>
 
     <footer>
-      <p>Draft editor for Portfolio v2 · Exported records still require human review.</p>
+      <p data-ui="footer.copy">Draft editor for Portfolio v2. Exported records still require human review.</p>
     </footer>
   </body>
 </html>

@@ -8,6 +8,7 @@ localization, and content workflow are validated.
 
 - `/v2/` — the new portfolio information architecture
 - `/v2/editor/` — a bilingual Experience draft editor
+- `/v2/manage/` — a review-only workspace for updating existing bilingual content
 
 ## Architecture
 
@@ -21,7 +22,8 @@ v2/
 │   ├── ui.json             # English and Chinese interface copy
 │   ├── additions.json      # reviewed V2 content additions
 │   └── experience.schema.json
-└── editor/                 # local draft editor and preview
+├── editor/                 # add one bilingual Experience draft
+└── manage/                 # edit an existing record as a review draft
 ```
 
 The preview reads the current `data/profile.js` through a compatibility adapter,
@@ -61,10 +63,15 @@ be complete before they pass validation.
 
 ## Content workflow
 
-1. Create a bilingual draft in `/v2/editor/` or the GitHub Experience issue form.
-2. Validate the generated record against the V2 content contract.
-3. Add the reviewed record to `v2/content/additions.json` in a pull request.
-4. Review both languages and the site preview before merging.
+1. For a new Experience, create a bilingual draft in `/v2/editor/` or the GitHub Experience issue form.
+2. For an existing record, open `/v2/manage/`, select the visible record, and edit its reviewed fields without changing the stable ID or content type.
+3. Validate the generated record or minimal review patch against the V2 content contract.
+4. Add the reviewed change to `v2/content/additions.json` in a pull request.
+5. Review both languages and the site preview before merging.
+
+Both tools are intentionally review-only. They can copy or download a draft and
+open a pre-filled GitHub review page, but they cannot write to the repository,
+submit an Issue, merge a pull request, or publish the website.
 
 The same contract is intended for future AI-assisted project ingestion: AI may
 produce a draft, but a person approves the content before it is published.
@@ -84,4 +91,5 @@ the HTML file directly is not supported because the V2 runtime loads JSON files.
 
 A pull-request branch is not automatically a public GitHub Pages deployment.
 After the reviewed PR is merged, V2 is available from the repository's normal
-GitHub Pages site under `/v2/`, while the existing root homepage remains intact.
+GitHub Pages site under `/v2/`, with the draft tools under `/v2/editor/` and
+`/v2/manage/`, while the existing root homepage remains intact.

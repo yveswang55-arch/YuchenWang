@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A review-first bilingual workspace for safely drafting updates to existing Portfolio v2 content."
+    >
+    <title>Manage Existing Content | Portfolio v2</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#manage-main" data-i18n="skip">Skip to editor</a>
+    <div class="page-dots" aria-hidden="true"></div>
+
+    <header class="manage-header">
+      <a class="brand" href="../" aria-label="Return to Portfolio v2" data-i18n-aria="brandAria">
+        <span class="brand-mark" aria-hidden="true">YW</span>
+        <span>Portfolio v2</span>
+      </a>
+      <nav class="utility-nav" aria-label="Content tools" data-i18n-aria="navAria">
+        <a href="../" data-i18n="navPortfolio">Portfolio</a>
+        <a href="../editor/" data-i18n="navAdd">Add Experience</a>
+        <span aria-current="page" data-i18n="navEdit">Edit existing</span>
+      </nav>
+      <div class="language-switcher" role="group" aria-label="Language selection" data-i18n-aria="languageAria">
+        <button type="button" data-language="en" aria-pressed="true">English</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+      <span class="draft-badge" data-i18n="draftBadge">Review draft only</span>
+    </header>
+
+    <main id="manage-main">
+      <section class="intro" aria-labelledby="manage-title">
+        <p class="eyebrow" data-i18n="introEyebrow">Existing content workspace</p>
+        <h1 id="manage-title" data-i18n="title">Content Studio</h1>
+        <div class="intro-copy">
+          <p>
+            <span data-i18n="introLead">Revise a published record here.</span>
+            <a href="../editor/" data-i18n="introAddLink">Use the separate workspace to add a new Experience.</a>
+          </p>
+        </div>
+        <div class="safety-note" role="note">
+          <strong data-i18n="safetyTitle">Nothing is saved or published automatically.</strong>
+          <span data-i18n="safetyCopy">Refreshing the page clears this browser draft.</span>
+        </div>
+      </section>
+
+      <section class="session-strip" aria-label="Workspace status">
+        <div>
+          <span class="status-dot" aria-hidden="true"></span>
+          <strong id="load-status" aria-live="polite" data-i18n="loading">Loading source content…</strong>
+        </div>
+        <div class="session-counts">
+          <span><b id="source-count">0</b> <span data-i18n="sourceRecords">source records</span></span>
+          <span><b id="modified-record-count">0</b> <span data-i18n="modifiedRecords">modified records</span></span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="record-browser" aria-labelledby="browser-title">
+          <div class="panel-kicker" data-i18n="findKicker">01 · Find a record</div>
+          <div class="browser-heading">
+            <div>
+              <h2 id="browser-title" data-i18n="libraryTitle">Content library</h2>
+            </div>
+            <span id="result-count" aria-live="polite">0 / 0</span>
+          </div>
+
+          <label class="field search-field" for="record-search">
+            <span data-i18n="searchLabel">Search</span>
+            <input
+              id="record-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Title, ID, keyword…"
+              data-i18n-placeholder="searchPlaceholder"
+              aria-describedby="search-help"
+            >
+            <small id="search-help"><span data-i18n="searchHelpBefore">Press</span> <kbd>/</kbd> <span data-i18n="searchHelpAfter">to focus; Esc to clear.</span></small>
+          </label>
+
+          <label class="field" for="type-filter">
+            <span data-i18n="typeLabel">Content type</span>
+            <select id="type-filter">
+              <option value="all" data-i18n="allTypes">All types</option>
+            </select>
+          </label>
+
+          <div class="record-list" id="record-list" role="list" aria-label="Existing records"></div>
+          <p class="empty-results" id="empty-results" hidden>
+            <span data-i18n="noMatches">No matching records.</span>
+          </p>
+        </aside>
+
+        <section class="editor-shell" aria-labelledby="editor-title">
+          <div class="loading-state" id="loading-state" role="status">
+            <span class="loading-block" aria-hidden="true"></span>
+            <h2 data-i18n="preparing">Preparing the content library…</h2>
+          </div>
+
+          <div class="error-state" id="error-state" hidden role="alert">
+            <strong data-i18n="loadError">Source content could not be loaded.</strong>
+            <p id="error-message"></p>
+            <p data-i18n="loadHelp">Please open this page through the Portfolio preview or GitHub Pages, not as a local file.</p>
+          </div>
+
+          <div id="editor-workspace" hidden>
+            <div class="record-heading">
+              <div>
+                <div class="panel-kicker" data-i18n="editKicker">02 · Edit selected record</div>
+                <h2 id="editor-title" data-i18n="selectRecord">Select a record</h2>
+                <p id="editor-subtitle" data-i18n="selectRecordHelp">Choose a record from the library.</p>
+              </div>
+              <div class="locked-identifiers" aria-label="Locked record identifiers">
+                <span><small data-i18n="lockedId">Locked ID</small><code id="locked-id">—</code></span>
+                <span><small data-i18n="lockedType">Locked type</small><code id="locked-type">—</code></span>
+              </div>
+            </div>
+
+            <form id="content-form" novalidate>
+              <fieldset class="form-section" id="shared-section">
+                <legend data-i18n="sharedLegend">Shared metadata</legend>
+                <p class="section-help" data-i18n="sharedHelp">The stable ID and content type stay locked. Other source fields remain editable.</p>
+                <div class="field-grid" id="shared-fields"></div>
+              </fieldset>
+
+              <section class="locale-workspace" aria-labelledby="language-editor-title">
+                <div class="language-editor-heading">
+                  <div>
+                    <h2 id="language-editor-title" data-i18n="contentHeading">English content</h2>
+                    <p id="language-completion">Chinese content is complete.</p>
+                  </div>
+                  <span class="active-language-badge" id="active-language-badge">English</span>
+                </div>
+
+                <fieldset
+                  class="form-section locale-section"
+                  id="locale-panel-en"
+                  lang="en"
+                >
+                  <legend><span class="locale-mark">EN</span> English content</legend>
+                  <div class="locale-fields" id="en-fields"></div>
+                  <details class="advanced-editor" id="en-advanced-details">
+                    <summary>Advanced nested JSON <span>detailSections &amp; complex fields</span></summary>
+                    <label class="field" for="en-advanced-json">
+                      <span>English nested fields</span>
+                      <textarea
+                        id="en-advanced-json"
+                        class="code-input"
+                        rows="12"
+                        spellcheck="false"
+                        aria-describedby="en-advanced-help en-advanced-error"
+                      ></textarea>
+                      <small id="en-advanced-help">Use valid JSON object syntax. Simple text fields stay above.</small>
+                      <span class="field-error" id="en-advanced-error" aria-live="polite"></span>
+                    </label>
+                  </details>
+                </fieldset>
+
+                <fieldset
+                  class="form-section locale-section"
+                  id="locale-panel-zh"
+                  lang="zh-CN"
+                  hidden
+                >
+                  <legend><span class="locale-mark zh">ZH</span> 中文内容</legend>
+                  <div class="locale-fields" id="zh-fields"></div>
+                  <details class="advanced-editor" id="zh-advanced-details">
+                    <summary>高级嵌套 JSON <span>detailSections 与复杂字段</span></summary>
+                    <label class="field" for="zh-advanced-json">
+                      <span>中文嵌套字段</span>
+                      <textarea
+                        id="zh-advanced-json"
+                        class="code-input"
+                        rows="12"
+                        spellcheck="false"
+                        aria-describedby="zh-advanced-help zh-advanced-error"
+                      ></textarea>
+                      <small id="zh-advanced-help">请使用有效的 JSON 对象格式；普通文本请在上方修改。</small>
+                      <span class="field-error" id="zh-advanced-error" aria-live="polite"></span>
+                    </label>
+                  </details>
+                </fieldset>
+              </section>
+            </form>
+
+            <section class="review-panel" aria-labelledby="review-title">
+              <div class="review-heading">
+                <div>
+                  <div class="panel-kicker" data-i18n="reviewKicker">03 · Check &amp; hand off</div>
+                  <h2 id="review-title" data-i18n="reviewTitle">Review this update</h2>
+                </div>
+                <div class="change-summary">
+                  <strong id="change-count">0</strong>
+                  <span data-i18n="fieldsChanged">fields changed</span>
+                </div>
+              </div>
+
+              <div class="validation-card" id="validation-card" role="status">
+                <div>
+                  <span class="validation-icon" aria-hidden="true">!</span>
+                  <strong id="validation-title">No changes yet</strong>
+                </div>
+                <ul id="validation-list"></ul>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="button quiet" id="reset-record" disabled>
+                  <span data-i18n="reset">Reset record</span>
+                </button>
+                <button type="button" class="button secondary" id="copy-update" disabled>
+                  <span data-i18n="copy">Copy update JSON</span>
+                </button>
+                <button type="button" class="button secondary" id="download-update" disabled>
+                  <span data-i18n="download">Download update</span>
+                </button>
+                <button
+                  type="button"
+                  class="button primary"
+                  id="open-review-issue"
+                  aria-describedby="issue-help"
+                  disabled
+                >
+                  <span data-i18n="openReview">Open GitHub review</span>
+                </button>
+              </div>
+              <p class="issue-help" id="issue-help">
+                <span data-i18n="issueHelp">Opens a pre-filled GitHub page in a new tab. You still decide whether to submit; an Issue cannot publish the site.</span>
+              </p>
+              <p class="action-message" id="action-message" aria-live="polite"></p>
+
+              <details class="comparison" open>
+                <summary data-i18n="comparison">Original vs draft</summary>
+                <div class="comparison-grid">
+                  <section aria-labelledby="original-label">
+                    <div class="json-label">
+                      <strong id="original-label" data-i18n="original">Original</strong>
+                      <span data-i18n="readOnly">Read only</span>
+                    </div>
+                    <pre tabindex="0"><code id="original-json"></code></pre>
+                  </section>
+                  <section aria-labelledby="draft-label">
+                    <div class="json-label">
+                      <strong id="draft-label" data-i18n="updateDraft">Update draft</strong>
+                      <span id="draft-status">Unchanged</span>
+                    </div>
+                    <pre tabindex="0"><code id="draft-json"></code></pre>
+                  </section>
+                </div>
+              </details>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p data-i18n="footer">Source stays read only until a reviewed update is integrated.</p>
+    </footer>
+  </body>
+</html>

@@ -50,6 +50,7 @@ jobs:
           node --check v2/core/legacy-adapter.js
           node --check v2/core/render.js
           node --check v2/editor/app.js
+          node --check v2/manage/app.js
           node --check scripts/validate-v2-content.mjs
           node --check scripts/test-v2-content-model.mjs
 

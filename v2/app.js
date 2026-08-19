@@ -15,6 +15,20 @@ let runtime = null;
 let projectFilter = "all";
 let activeProjectId = null;
 let dialogOpener = null;
+const THEME_STORAGE_KEY = "portfolio-theme";
+
+function resolveTheme() {
+  try {
+    const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedTheme === "light" || storedTheme === "dark") return storedTheme;
+  } catch {
+    // Storage may be unavailable in privacy-focused browser modes.
+  }
+
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+let theme = resolveTheme();
 
 const projectDialog = document.querySelector("[data-project-dialog]");
 
@@ -80,8 +94,35 @@ function setMetaContent(selector, value) {
   document.querySelectorAll(selector).forEach((node) => node.setAttribute("content", value));
 }
 
+function reflectTheme() {
+  document.body.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  const themeButton = document.querySelector("[data-theme-toggle]");
+  if (!themeButton) return;
+  const usingDarkTheme = theme === "dark";
+  themeButton.setAttribute("aria-pressed", String(usingDarkTheme));
+  const labelKey = usingDarkTheme ? "theme.switchToLight" : "theme.switchToDark";
+  themeButton.setAttribute(
+    "aria-label",
+    getUiValue(runtime?.ui || DEFAULT_UI, language, labelKey)
+      || (usingDarkTheme ? "Switch to light theme" : "Switch to dark theme")
+  );
+}
+
+function chooseTheme(value) {
+  if (value !== "light" && value !== "dark") return;
+  theme = value;
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // The visual preference still applies for the current page.
+  }
+  reflectTheme();
+}
+
 function reflectLanguage() {
   updateLanguageControls(language);
+  reflectTheme();
   if (runtime) {
     updateUiText(runtime.ui, language);
     const title = getUiValue(runtime.ui, language, "meta.title");
@@ -133,6 +174,11 @@ document.addEventListener("click", (event) => {
   const languageButton = event.target.closest("[data-locale], [data-lang]");
   if (languageButton) {
     chooseLanguage(languageButton.dataset.locale || languageButton.dataset.lang);
+    return;
+  }
+
+  if (event.target.closest("[data-theme-toggle]")) {
+    chooseTheme(theme === "dark" ? "light" : "dark");
     return;
   }
 
@@ -243,5 +289,7 @@ try {
 
 window.PortfolioV2 = Object.freeze({
   getLanguage: () => language,
-  setLanguage: chooseLanguage
+  setLanguage: chooseLanguage,
+  getTheme: () => theme,
+  setTheme: chooseTheme
 });
