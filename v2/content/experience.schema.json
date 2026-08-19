@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yveswang55-arch.github.io/YuchenWang/v2/content/experience.schema.json",
+  "title": "Portfolio v2 bilingual experience record",
+  "description": "A human-reviewed bilingual experience draft. Generating a valid record does not publish it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "kind",
+    "startDate",
+    "endDate",
+    "current",
+    "order",
+    "locales"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable lowercase identifier using hyphen-separated words.",
+      "examples": ["delta-cx-practicum"]
+    },
+    "type": {
+      "type": "string",
+      "const": "experience",
+      "description": "Top-level content type used by Portfolio v2 and future AI output."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "employment",
+        "internship",
+        "client-practicum",
+        "research",
+        "leadership",
+        "volunteer",
+        "other"
+      ]
+    },
+    "startDate": {
+      "$ref": "#/$defs/yearMonth"
+    },
+    "endDate": {
+      "description": "End month, or null when current is true.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/yearMonth"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "current": {
+      "type": "boolean"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999,
+      "description": "Ascending display order; lower values appear first."
+    },
+    "locales": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {
+          "$ref": "#/$defs/localizedContent"
+        },
+        "zh": {
+          "$ref": "#/$defs/localizedContent"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "current": {
+            "const": true
+          }
+        },
+        "required": ["current"]
+      },
+      "then": {
+        "properties": {
+          "endDate": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "endDate": {
+            "$ref": "#/$defs/yearMonth"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "yearMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "Calendar month in YYYY-MM format.",
+      "examples": ["2025-11"]
+    },
+    "localizedContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "organization", "summary", "highlights"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "highlights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      }
+    }
+  }
+}

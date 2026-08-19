@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A bilingual portfolio for analytics work, client experience, and selected projects."
+    >
+    <meta name="color-scheme" content="light">
+    <title>Portfolio V2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-ui="skip.content">Skip to content</a>
+
+    <div class="page-grid" aria-hidden="true"></div>
+
+    <header class="site-header" data-site-header>
+      <div class="site-header__inner">
+        <a class="wordmark" href="#top" aria-label="Go to the top of the page" data-ui-aria="a11y.top">
+          <span class="wordmark__mark" data-hero-monogram aria-hidden="true">—</span>
+          <span class="wordmark__name" data-hero-name-short data-hero-name>Portfolio</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation" data-ui-aria="a11y.primaryNav">
+          <a href="#experience" data-ui="nav.experience">Experience</a>
+          <a href="#featured-work" data-ui="nav.projects">Selected work</a>
+          <a href="#capabilities" data-ui="nav.capabilities">Capabilities</a>
+          <a href="#background" data-ui="nav.background">Background</a>
+          <a href="#contact" data-ui="nav.contact">Contact</a>
+        </nav>
+
+        <div class="locale-switcher" role="group" aria-label="Language selection" data-ui-aria="a11y.language">
+          <button
+            class="locale-switcher__button"
+            type="button"
+            data-locale="en"
+            data-lang="en"
+            data-ui="language.en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            class="locale-switcher__button"
+            type="button"
+            data-locale="zh"
+            data-lang="zh"
+            data-ui="language.zh"
+            aria-pressed="false"
+          >
+            中文
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <p class="content-status" role="status" aria-live="polite" data-content-status data-ui="status.loading">
+      Preparing portfolio content…
+    </p>
+
+    <main id="main-content">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__main">
+          <p class="eyebrow" data-hero-eyebrow data-hero-status>Analytics portfolio</p>
+          <h1 id="hero-title" data-hero-title data-hero-name>
+            <span class="loading-line loading-line--title" aria-hidden="true"></span>
+            <span class="visually-hidden" data-ui="status.loading">Loading profile</span>
+          </h1>
+          <p class="hero__headline" data-hero-headline>
+            <span class="loading-line loading-line--headline" aria-hidden="true"></span>
+          </p>
+          <p class="hero__summary" data-hero-summary>
+            <span class="loading-line loading-line--copy" aria-hidden="true"></span>
+          </p>
+          <div class="hero__actions" data-hero-actions>
+            <a class="button button--primary" href="#featured-work" data-hero-work data-ui="hero.viewProjects">
+              View selected work
+            </a>
+            <a class="button button--secondary" href="#" data-hero-resume data-ui="hero.resume">
+              Resume
+            </a>
+            <a class="text-action" href="#contact" data-hero-contact data-ui="hero.contact">
+              Get in touch
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero__aside" aria-labelledby="profile-index-title">
+          <div class="dossier">
+            <div class="dossier__header">
+              <p class="micro-label" id="profile-index-title" data-hero-name>Portfolio</p>
+              <span class="dossier__signal" aria-hidden="true"></span>
+            </div>
+            <div class="dossier__content" data-hero-meta>
+              <div class="loading-line loading-line--meta" aria-hidden="true"></div>
+              <div class="loading-line loading-line--meta" aria-hidden="true"></div>
+              <div class="loading-line loading-line--meta-short" aria-hidden="true"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="proof" aria-labelledby="proof-title">
+        <div class="proof__heading">
+          <div>
+            <p class="micro-label" data-ui="proof.eyebrow">At a glance</p>
+            <h2 id="proof-title" data-ui="proof.title">Evidence before adjectives</h2>
+          </div>
+        </div>
+        <div class="proof__grid" data-proof>
+          <div class="collection-placeholder" data-ui="status.loading">Loading evidence…</div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <header class="section__intro">
+          <p class="section__number" aria-hidden="true">01</p>
+          <div>
+            <p class="section__kicker" data-ui="experience.eyebrow">Experience</p>
+            <h2 id="experience-title" data-ui="experience.title">Experience &amp; client work</h2>
+          </div>
+        </header>
+        <div class="section__body experience-list" data-experience>
+          <div class="collection-placeholder" data-ui="status.loading">Loading experience…</div>
+        </div>
+      </section>
+
+      <section class="section section--featured" id="featured-work" aria-labelledby="featured-title">
+        <header class="section__intro">
+          <p class="section__number" aria-hidden="true">02</p>
+          <div>
+            <p class="section__kicker" data-ui="projects.eyebrow">Selected work</p>
+            <h2 id="featured-title" data-ui="projects.title">Featured projects</h2>
+          </div>
+        </header>
+        <div class="section__body featured-grid" data-featured-projects>
+          <div class="collection-placeholder" data-ui="status.loading">Loading selected work…</div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+        <header class="section__intro">
+          <p class="section__number" aria-hidden="true">03</p>
+          <div>
+            <p class="section__kicker" data-ui="capabilities.eyebrow">Capabilities</p>
+            <h2 id="capabilities-title" data-ui="capabilities.title">How the work gets done</h2>
+          </div>
+        </header>
+        <div class="section__body capability-grid" data-capabilities>
+          <div class="collection-placeholder" data-ui="status.loading">Loading capabilities…</div>
+        </div>
+      </section>
+
+      <section class="section" id="background" aria-labelledby="background-title">
+        <header class="section__intro">
+          <p class="section__number" aria-hidden="true">04</p>
+          <div>
+            <p class="section__kicker" data-ui="background.eyebrow">Background</p>
+            <h2 id="background-title" data-ui="background.title">Education &amp; leadership</h2>
+          </div>
+        </header>
+        <div class="section__body background-grid" data-background>
+          <div class="collection-placeholder" data-ui="status.loading">Loading background…</div>
+        </div>
+      </section>
+
+      <section class="section" id="more-projects" aria-labelledby="more-projects-title">
+        <header class="section__intro">
+          <p class="section__number" aria-hidden="true">05</p>
+          <div>
+            <p class="section__kicker" data-ui="projects.eyebrow">Project archive</p>
+            <h2 id="more-projects-title" data-ui="projects.more">More projects</h2>
+          </div>
+        </header>
+        <div class="section__body">
+          <div
+            class="project-toolbar"
+            data-project-toolbar
+            aria-label="Project filters"
+            data-ui-aria="a11y.projectFilters"
+          ></div>
+          <div class="project-index" data-more-projects>
+            <div class="collection-placeholder" data-ui="status.loading">Loading project archive…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__heading">
+          <p class="section__kicker" data-ui="contact.eyebrow">Contact</p>
+          <h2 id="contact-title" data-ui="contact.title">Start a conversation.</h2>
+        </div>
+        <div class="contact__body" data-contact>
+          <div class="collection-placeholder" data-ui="status.loading">Loading contact details…</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-hero-name-short data-hero-name>Portfolio</span>
+        <span aria-hidden="true"> · </span>
+        <span data-ui="footer.note">Designed for clarity and evidence.</span>
+      </p>
+    </footer>
+
+    <dialog class="project-dialog" data-project-dialog aria-labelledby="project-dialog-title">
+      <div class="project-dialog__header">
+        <p class="micro-label" id="project-dialog-title" data-ui="projects.title">Project details</p>
+        <button
+          class="icon-button"
+          type="button"
+          data-project-dialog-close
+          aria-label="Close project details"
+          data-ui-aria="a11y.closeProject"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="project-dialog__content" data-project-dialog-content></div>
+    </dialog>
+
+    <noscript>
+      <p class="noscript-message">
+        This portfolio needs JavaScript to load its content.
+      </p>
+    </noscript>
+    <script src="../data/profile.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

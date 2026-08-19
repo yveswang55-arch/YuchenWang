@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "contract": {
+    "required": [
+      "id",
+      "type",
+      "startDate",
+      "endDate",
+      "locales"
+    ],
+    "id": "Stable, unique string. Keep it unchanged after publishing.",
+    "type": "Collection discriminator: hero | proof | experience | project | capability | background | contact.",
+    "kind": "Optional subtype. Experience drafts use values such as employment, internship, client-practicum, research, leadership, volunteer, or other.",
+    "dates": "Use YYYY, YYYY-MM, YYYY-MM-DD, or null.",
+    "locales": "New experience drafts require complete locales.en and locales.zh fields. The runtime can fall back to reviewed English for legacy or partially localized content.",
+    "experience": "Experience records follow the stricter experience schema: kind, current, and order are required, and dates use YYYY-MM or null."
+  },
+  "items": []
+}

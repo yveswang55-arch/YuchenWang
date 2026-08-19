@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A local-only bilingual draft editor for Portfolio v2 experience records."
+    >
+    <title>Experience Draft Editor | Portfolio v2</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="editor-header">
+      <a class="brand" href="../" aria-label="Return to Portfolio v2">
+        <span class="brand-mark" aria-hidden="true">YW</span>
+        <span>Portfolio v2</span>
+      </a>
+      <span class="draft-badge">Draft only · 仅生成草稿</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="editor-title">
+        <p class="eyebrow">Experience content workspace</p>
+        <h1 id="editor-title">Write once. Review both languages.</h1>
+        <p class="intro-copy">
+          Create one structured English and Chinese experience record. Everything stays in this
+          browser until you copy or download the JSON; this page cannot publish changes.
+        </p>
+        <div class="safety-note" role="note">
+          <strong>No automatic publishing</strong>
+          <span>不会自动保存、提交或更新网站。导出后仍需要人工审核。</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <form class="editor-panel" id="experience-form" novalidate>
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">01 · Structured input</p>
+              <h2>Experience details</h2>
+            </div>
+            <p><span aria-hidden="true">*</span> Required / 必填</p>
+          </div>
+
+          <fieldset class="form-section">
+            <legend>Shared fields · 共用信息</legend>
+            <div class="form-grid two-columns">
+              <label class="field" for="experience-id">
+                <span>Record ID <b>*</b></span>
+                <input
+                  id="experience-id"
+                  name="id"
+                  type="text"
+                  required
+                  maxlength="80"
+                  pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                  autocomplete="off"
+                  placeholder="delta-cx-practicum"
+                  aria-describedby="id-help"
+                >
+                <small id="id-help">Lowercase words joined by hyphens.</small>
+              </label>
+
+              <label class="field" for="experience-kind">
+                <span>Experience kind · 经历类别 <b>*</b></span>
+                <select id="experience-kind" name="kind" required>
+                  <option value="">Select a kind</option>
+                  <option value="employment">Employment · 全职工作</option>
+                  <option value="internship">Internship · 实习</option>
+                  <option value="client-practicum">Client practicum · 客户实践项目</option>
+                  <option value="research">Research · 研究</option>
+                  <option value="leadership">Leadership · 领导力</option>
+                  <option value="volunteer">Volunteer · 志愿者</option>
+                  <option value="other">Other · 其他</option>
+                </select>
+                <small>JSON content type is always <code>experience</code>.</small>
+              </label>
+
+              <label class="field" for="start-date">
+                <span>Start month · 开始月份 <b>*</b></span>
+                <input id="start-date" name="startDate" type="month" required>
+              </label>
+
+              <label class="field" for="end-date">
+                <span>End month · 结束月份 <b>*</b></span>
+                <input id="end-date" name="endDate" type="month" required>
+              </label>
+
+              <label class="field" for="display-order">
+                <span>Display order · 排序 <b>*</b></span>
+                <input
+                  id="display-order"
+                  name="order"
+                  type="number"
+                  min="0"
+                  max="9999"
+                  step="1"
+                  value="100"
+                  required
+                  aria-describedby="order-help"
+                >
+                <small id="order-help">Lower numbers appear first.</small>
+              </label>
+
+              <label class="checkbox-field" for="current-role">
+                <input id="current-role" name="current" type="checkbox">
+                <span>
+                  <strong>Current role · 目前仍在进行</strong>
+                  <small>When selected, the end month is stored as <code>null</code>.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="locale-grid">
+            <fieldset class="form-section locale-section" lang="en">
+              <legend>English</legend>
+
+              <label class="field" for="en-title">
+                <span>Title <b>*</b></span>
+                <input id="en-title" name="enTitle" type="text" maxlength="120" required>
+              </label>
+
+              <label class="field" for="en-organization">
+                <span>Organization <b>*</b></span>
+                <input
+                  id="en-organization"
+                  name="enOrganization"
+                  type="text"
+                  maxlength="160"
+                  required
+                >
+              </label>
+
+              <label class="field" for="en-summary">
+                <span>Summary <b>*</b></span>
+                <textarea
+                  id="en-summary"
+                  name="enSummary"
+                  rows="5"
+                  maxlength="600"
+                  required
+                  placeholder="Describe the scope, your contribution, and the decision value."
+                ></textarea>
+              </label>
+
+              <label class="field" for="en-highlights">
+                <span>Highlights <b>*</b></span>
+                <textarea
+                  id="en-highlights"
+                  name="enHighlights"
+                  rows="6"
+                  required
+                  placeholder="One evidence-based highlight per line&#10;Mapped 32 customer journey variables&#10;Led a five-member analytics team"
+                  aria-describedby="en-highlights-help"
+                ></textarea>
+                <small id="en-highlights-help">One item per line, up to six.</small>
+              </label>
+            </fieldset>
+
+            <fieldset class="form-section locale-section" lang="zh-CN">
+              <legend>中文</legend>
+
+              <label class="field" for="zh-title">
+                <span>职位或角色 <b>*</b></span>
+                <input id="zh-title" name="zhTitle" type="text" maxlength="120" required>
+              </label>
+
+              <label class="field" for="zh-organization">
+                <span>机构名称 <b>*</b></span>
+                <input
+                  id="zh-organization"
+                  name="zhOrganization"
+                  type="text"
+                  maxlength="160"
+                  required
+                >
+              </label>
+
+              <label class="field" for="zh-summary">
+                <span>经历概述 <b>*</b></span>
+                <textarea
+                  id="zh-summary"
+                  name="zhSummary"
+                  rows="5"
+                  maxlength="600"
+                  required
+                  placeholder="说明项目背景、你的贡献以及对决策的价值。"
+                ></textarea>
+              </label>
+
+              <label class="field" for="zh-highlights">
+                <span>关键成果 <b>*</b></span>
+                <textarea
+                  id="zh-highlights"
+                  name="zhHighlights"
+                  rows="6"
+                  required
+                  placeholder="每行一条有证据的成果&#10;梳理 32 个客户旅程变量&#10;带领 5 人分析团队"
+                  aria-describedby="zh-highlights-help"
+                ></textarea>
+                <small id="zh-highlights-help">每行一条，最多六条。</small>
+              </label>
+            </fieldset>
+          </div>
+        </form>
+
+        <aside class="preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading preview-heading">
+            <div>
+              <p class="section-label">02 · Live review</p>
+              <h2 id="preview-title">Bilingual preview</h2>
+            </div>
+            <span class="validation-status" id="validation-status" aria-live="polite">Incomplete</span>
+          </div>
+
+          <section class="validation-box" aria-labelledby="validation-title">
+            <h3 id="validation-title">Content check · 内容检查</h3>
+            <ul id="validation-list" aria-live="polite">
+              <li>Complete the required fields to create a valid draft.</li>
+            </ul>
+          </section>
+
+          <div class="preview-stack">
+            <article class="experience-preview" data-preview-locale="en" lang="en">
+              <div class="preview-meta">
+                <span data-preview-type>Select a kind</span>
+                <span data-preview-dates>Add dates</span>
+              </div>
+              <h3 data-preview-title>English title</h3>
+              <p class="preview-organization" data-preview-organization>Organization</p>
+              <p data-preview-summary>Your English summary will appear here.</p>
+              <ul data-preview-highlights>
+                <li>Add at least one English highlight.</li>
+              </ul>
+            </article>
+
+            <article class="experience-preview" data-preview-locale="zh" lang="zh-CN">
+              <div class="preview-meta">
+                <span data-preview-type>请选择类别</span>
+                <span data-preview-dates>请填写日期</span>
+              </div>
+              <h3 data-preview-title>中文职位</h3>
+              <p class="preview-organization" data-preview-organization>机构名称</p>
+              <p data-preview-summary>中文概述将在这里显示。</p>
+              <ul data-preview-highlights>
+                <li>请至少添加一条中文成果。</li>
+              </ul>
+            </article>
+          </div>
+
+          <section class="json-section" aria-labelledby="json-title">
+            <div class="json-heading">
+              <div>
+                <p class="section-label">03 · Portable draft</p>
+                <h3 id="json-title">Structured JSON</h3>
+              </div>
+              <div class="action-row">
+                <button type="button" class="button secondary" id="copy-json" disabled>
+                  Copy JSON
+                </button>
+                <button type="button" class="button primary" id="download-json" disabled>
+                  Download JSON
+                </button>
+              </div>
+            </div>
+            <pre class="json-output" tabindex="0"><code id="json-output"></code></pre>
+            <p class="action-message" id="action-message" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>Draft editor for Portfolio v2 · Exported records still require human review.</p>
+    </footer>
+  </body>
+</html>
