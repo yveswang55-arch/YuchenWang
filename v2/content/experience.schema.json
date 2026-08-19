@@ -19,7 +19,7 @@
     "id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 80,
+      "maxLength": 120,
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
       "description": "Stable lowercase identifier using hyphen-separated words.",
       "examples": ["delta-cx-practicum"]
@@ -57,6 +57,10 @@
     },
     "current": {
       "type": "boolean"
+    },
+    "hidden": {
+      "type": "boolean",
+      "description": "Optional migration flag. A reviewed true value hides the matching stable ID after content is merged."
     },
     "order": {
       "type": "integer",

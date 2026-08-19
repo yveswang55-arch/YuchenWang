@@ -69,7 +69,19 @@ be complete before they pass validation.
 The same contract is intended for future AI-assisted project ingestion: AI may
 produce a draft, but a person approves the content before it is published.
 
+When a legacy record must be replaced rather than displayed twice, a reviewed
+addition may set `hidden: true` on the old stable ID. The runtime removes that
+record after merging additions; source history remains intact.
+
+For a nontechnical walkthrough of branches, pull requests, checks, merging,
+and future Experience updates, see
+[`docs/PORTFOLIO_GITHUB_GUIDE.zh-CN.md`](../docs/PORTFOLIO_GITHUB_GUIDE.zh-CN.md).
+
 ## Local preview
 
 Serve the repository root with any static web server, then open `/v2/`. Opening
 the HTML file directly is not supported because the V2 runtime loads JSON files.
+
+A pull-request branch is not automatically a public GitHub Pages deployment.
+After the reviewed PR is merged, V2 is available from the repository's normal
+GitHub Pages site under `/v2/`, while the existing root homepage remains intact.

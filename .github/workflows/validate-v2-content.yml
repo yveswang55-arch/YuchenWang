@@ -3,18 +3,20 @@ name: Validate Portfolio v2 content
 on:
   pull_request:
     paths:
-      - "v2/content/additions.json"
-      - "v2/content/experience.schema.json"
-      - "scripts/validate-v2-content.mjs"
+      - "v2/**"
+      - "scripts/**"
+      - "data/profile.js"
+      - ".github/ISSUE_TEMPLATE/new-experience.yml"
       - ".github/workflows/validate-v2-content.yml"
   push:
     branches:
       - main
       - "codex/**"
     paths:
-      - "v2/content/additions.json"
-      - "v2/content/experience.schema.json"
-      - "scripts/validate-v2-content.mjs"
+      - "v2/**"
+      - "scripts/**"
+      - "data/profile.js"
+      - ".github/ISSUE_TEMPLATE/new-experience.yml"
       - ".github/workflows/validate-v2-content.yml"
   workflow_dispatch:
 
@@ -39,6 +41,21 @@ jobs:
       - name: Check schema and fixed content type
         run: node -e "const schema = JSON.parse(require('node:fs').readFileSync('v2/content/experience.schema.json', 'utf8')); if (schema.properties?.type?.const !== 'experience') throw new Error('Schema type must be fixed to experience.'); console.log('Experience schema and type contract are valid.')"
 
+      - name: Check Portfolio v2 JavaScript syntax
+        run: |
+          node --check v2/app.js
+          node --check v2/core/content.js
+          node --check v2/core/dom.js
+          node --check v2/core/i18n.js
+          node --check v2/core/legacy-adapter.js
+          node --check v2/core/render.js
+          node --check v2/editor/app.js
+          node --check scripts/validate-v2-content.mjs
+          node --check scripts/test-v2-content-model.mjs
+
+      - name: Parse Portfolio v2 JSON files
+        run: node -e "for (const file of ['v2/content/additions.json', 'v2/content/experience.schema.json', 'v2/content/ui.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8')); console.log('Portfolio v2 JSON files are valid.')"
+
       - name: Validate additions when present
         shell: bash
         run: |
@@ -47,3 +64,6 @@ jobs:
           else
             echo "No v2/content/additions.json file exists yet; there are no draft records to validate."
           fi
+
+      - name: Check merged bilingual content model
+        run: node scripts/test-v2-content-model.mjs

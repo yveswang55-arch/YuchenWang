@@ -59,6 +59,7 @@ function normalizeAddition(item, index, warnings) {
     kind: typeof item.kind === "string" ? item.kind : undefined,
     category: typeof item.category === "string" ? item.category : undefined,
     featured: typeof item.featured === "boolean" ? item.featured : null,
+    hidden: typeof item.hidden === "boolean" ? item.hidden : undefined,
     current: typeof item.current === "boolean" ? item.current : undefined,
     order: Number.isInteger(item.order) ? item.order : undefined,
     startDate: item.startDate || null,
@@ -68,17 +69,63 @@ function normalizeAddition(item, index, warnings) {
   };
 }
 
-function mergeRecord(base, addition) {
+function mergeLocales(baseLocales, additionLocales) {
   const localeKeys = new Set([
-    ...Object.keys(base?.locales || {}),
-    ...Object.keys(addition.locales || {})
+    ...Object.keys(baseLocales || {}),
+    ...Object.keys(additionLocales || {})
   ]);
   const locales = {};
   localeKeys.forEach((locale) => {
     locales[locale] = {
-      ...(base?.locales?.[locale] || {}),
-      ...(addition.locales?.[locale] || {})
+      ...(baseLocales?.[locale] || {}),
+      ...(additionLocales?.[locale] || {})
     };
+  });
+
+  return locales;
+}
+
+function selectLocaleFields(content, fields) {
+  return Object.fromEntries(
+    fields
+      .filter((field) => content[field] !== undefined)
+      .map((field) => [field, content[field]])
+  );
+}
+
+function normalizeMergedLocale(type, content) {
+  if (type === "experience") {
+    return selectLocaleFields({
+      ...content,
+      summary: content.summary || content.description
+    }, ["title", "organization", "summary", "highlights"]);
+  }
+
+  const renderedFields = {
+    proof: ["label", "value"],
+    capability: ["title", "description", "items", "tags"],
+    background: [
+      "kindLabel",
+      "date",
+      "title",
+      "organization",
+      "location",
+      "description",
+      "details",
+      "highlights"
+    ],
+    contact: ["label", "value"]
+  };
+
+  return renderedFields[type]
+    ? selectLocaleFields(content, renderedFields[type])
+    : content;
+}
+
+function mergeRecord(base, addition) {
+  const locales = mergeLocales(base?.locales, addition.locales);
+  Object.entries(locales).forEach(([locale, content]) => {
+    locales[locale] = normalizeMergedLocale(addition.type, content);
   });
 
   return {
@@ -119,6 +166,10 @@ function applyDefaultFeatured(items) {
   }));
 }
 
+function visibleItems(items) {
+  return items.filter((item) => item.hidden !== true);
+}
+
 export function mergeAdditions(model, additionsDocument) {
   const warnings = [];
   const rawItems = Array.isArray(additionsDocument?.items) ? additionsDocument.items : [];
@@ -143,6 +194,10 @@ export function mergeAdditions(model, additionsDocument) {
     }
 
     if (addition.type === "contact") {
+      if (addition.kind === "note") {
+        next.contact.note = mergeLocales(next.contact.note, addition.locales);
+        return;
+      }
       next.contact.items = upsert(next.contact.items, addition);
       return;
     }
@@ -151,8 +206,12 @@ export function mergeAdditions(model, additionsDocument) {
     next[collectionName] = upsert(next[collectionName], addition);
   });
 
-  next.experience = sortExperience(next.experience);
-  next.projects = applyDefaultFeatured(next.projects);
+  next.proof = visibleItems(next.proof);
+  next.experience = sortExperience(visibleItems(next.experience));
+  next.projects = applyDefaultFeatured(visibleItems(next.projects));
+  next.capabilities = visibleItems(next.capabilities);
+  next.background = visibleItems(next.background);
+  next.contact.items = visibleItems(next.contact.items);
   return { model: next, warnings };
 }
 

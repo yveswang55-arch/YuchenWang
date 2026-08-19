@@ -150,6 +150,8 @@ h3 {
 }
 
 .intro-copy {
+  display: grid;
+  gap: 0.55rem;
   max-width: 680px;
   margin-bottom: 1.35rem;
   color: var(--muted);
@@ -466,6 +468,161 @@ code,
   border-top: 1px solid var(--line);
 }
 
+.review-section {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.review-heading {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.review-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 1.8rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid #e4c99d;
+  border-radius: 999px;
+  color: var(--warning);
+  background: var(--warning-soft);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.review-state[data-state="ready"],
+.review-state[data-state="opened"] {
+  border-color: #a7d1c4;
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.next-step {
+  margin-top: 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #e4c99d;
+  border-radius: 0.85rem;
+  color: #694419;
+  background: var(--warning-soft);
+}
+
+.next-step[data-state="ready"] {
+  border-color: #afd4c8;
+  color: var(--accent-dark);
+  background: var(--success-soft);
+}
+
+.next-step strong {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.next-step p {
+  margin: 0.25rem 0 0;
+  color: inherit;
+  font-size: 0.74rem;
+}
+
+.workflow-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.85rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-steps li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.58rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.workflow-steps li[data-state="current"] {
+  border-color: #c9af81;
+  color: var(--ink);
+  background: #fffbf3;
+}
+
+.workflow-steps li[data-state="complete"] {
+  border-color: #afd4c8;
+  color: var(--accent-dark);
+  background: var(--success-soft);
+}
+
+.workflow-steps li > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.workflow-steps strong {
+  font-size: 0.74rem;
+}
+
+.workflow-steps small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.step-number {
+  display: grid;
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-muted);
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+
+.workflow-steps li[data-state="current"] .step-number {
+  border-color: var(--warning);
+  color: #fff;
+  background: var(--warning);
+}
+
+.workflow-steps li[data-state="complete"] .step-number {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.workflow-steps li[data-state="complete"] .step-number::before {
+  content: "✓";
+}
+
+.workflow-steps li[data-state="complete"] .step-number {
+  font-size: 0;
+}
+
+.workflow-steps li[data-state="complete"] .step-number::before {
+  font-size: 0.72rem;
+}
+
+.review-button {
+  width: 100%;
+  min-height: 2.9rem;
+  white-space: normal;
+}
+
+.review-help {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
 .json-heading {
   align-items: flex-end;
   margin-bottom: 0.8rem;
@@ -574,7 +731,8 @@ footer p {
 
   .safety-note,
   .panel-heading,
-  .json-heading {
+  .json-heading,
+  .review-heading {
     align-items: flex-start;
     flex-direction: column;
   }
@@ -592,6 +750,10 @@ footer p {
 
   .button {
     flex: 1;
+  }
+
+  .review-state {
+    align-self: flex-start;
   }
 }
 

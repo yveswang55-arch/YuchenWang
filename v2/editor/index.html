@@ -27,10 +27,13 @@
         <p class="intro-copy">
           Create one structured English and Chinese experience record. Everything stays in this
           browser until you copy or download the JSON; this page cannot publish changes.
+          <span lang="zh-CN">
+            在这里填写一条中英文经历。内容只保留在当前浏览器页面中；除非你主动复制、下载或打开 GitHub 审核页，否则不会发送到任何地方。
+          </span>
         </p>
         <div class="safety-note" role="note">
-          <strong>No automatic publishing</strong>
-          <span>不会自动保存、提交或更新网站。导出后仍需要人工审核。</span>
+          <strong>No automatic publishing · 不会自动发布</strong>
+          <span>Nothing here can commit code or update the live site. 所有草稿都必须经过人工审核。</span>
         </div>
       </section>
 
@@ -54,13 +57,13 @@
                   name="id"
                   type="text"
                   required
-                  maxlength="80"
+                  maxlength="120"
                   pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                   autocomplete="off"
                   placeholder="delta-cx-practicum"
                   aria-describedby="id-help"
                 >
-                <small id="id-help">Lowercase words joined by hyphens.</small>
+                <small id="id-help">Lowercase words joined by hyphens，例如 <code>delta-cx-practicum</code>。</small>
               </label>
 
               <label class="field" for="experience-kind">
@@ -75,7 +78,7 @@
                   <option value="volunteer">Volunteer · 志愿者</option>
                   <option value="other">Other · 其他</option>
                 </select>
-                <small>JSON content type is always <code>experience</code>.</small>
+                <small>JSON content type is always <code>experience</code>，这里仅选择经历类别。</small>
               </label>
 
               <label class="field" for="start-date">
@@ -101,14 +104,14 @@
                   required
                   aria-describedby="order-help"
                 >
-                <small id="order-help">Lower numbers appear first.</small>
+                <small id="order-help">Lower numbers appear first；数字越小，展示越靠前。</small>
               </label>
 
               <label class="checkbox-field" for="current-role">
                 <input id="current-role" name="current" type="checkbox">
                 <span>
                   <strong>Current role · 目前仍在进行</strong>
-                  <small>When selected, the end month is stored as <code>null</code>.</small>
+                  <small>勾选后无需填写结束月份，系统会将它记录为 <code>null</code>。</small>
                 </span>
               </label>
             </div>
@@ -213,13 +216,13 @@
               <p class="section-label">02 · Live review</p>
               <h2 id="preview-title">Bilingual preview</h2>
             </div>
-            <span class="validation-status" id="validation-status" aria-live="polite">Incomplete</span>
+            <span class="validation-status" id="validation-status" aria-live="polite">Incomplete · 未完成</span>
           </div>
 
           <section class="validation-box" aria-labelledby="validation-title">
             <h3 id="validation-title">Content check · 内容检查</h3>
             <ul id="validation-list" aria-live="polite">
-              <li>Complete the required fields to create a valid draft.</li>
+              <li>Complete the required fields to create a valid draft. 请先填写所有必填项。</li>
             </ul>
           </section>
 
@@ -259,14 +262,68 @@
               </div>
               <div class="action-row">
                 <button type="button" class="button secondary" id="copy-json" disabled>
-                  Copy JSON
+                  Copy JSON · 复制
                 </button>
-                <button type="button" class="button primary" id="download-json" disabled>
-                  Download JSON
+                <button type="button" class="button secondary" id="download-json" disabled>
+                  Download JSON · 下载
                 </button>
               </div>
             </div>
             <pre class="json-output" tabindex="0"><code id="json-output"></code></pre>
+          </section>
+
+          <section class="review-section" aria-labelledby="review-title">
+            <div class="review-heading">
+              <div>
+                <p class="section-label">04 · Human handoff</p>
+                <h3 id="review-title">Request GitHub review · 发起人工审核</h3>
+              </div>
+              <span class="review-state" id="review-state" aria-live="polite">
+                Draft incomplete · 草稿未完成
+              </span>
+            </div>
+
+            <div class="next-step" id="next-step" data-state="incomplete">
+              <strong id="next-step-title">Next: finish the required fields · 下一步：完成必填项</strong>
+              <p id="next-step-copy">
+                Once the content check passes, you can open a pre-filled GitHub review issue.
+                内容检查通过后，才能生成预填的 GitHub 审核 Issue。
+              </p>
+            </div>
+
+            <ol class="workflow-steps" aria-label="Draft review workflow · 草稿审核流程">
+              <li data-workflow-step="write" data-state="current">
+                <span class="step-number">1</span>
+                <span><strong>Write · 填写</strong><small>Complete both languages · 完成中英文内容</small></span>
+              </li>
+              <li data-workflow-step="check">
+                <span class="step-number">2</span>
+                <span><strong>Check · 检查</strong><small>Resolve validation issues · 修正内容问题</small></span>
+              </li>
+              <li data-workflow-step="review">
+                <span class="step-number">3</span>
+                <span><strong>Request review · 发起审核</strong><small>Open and submit the GitHub Issue · 打开并提交 Issue</small></span>
+              </li>
+              <li data-workflow-step="publish">
+                <span class="step-number">4</span>
+                <span><strong>Human approval · 人工确认</strong><small>Review before any site update · 审核后才会更新网站</small></span>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              class="button primary review-button"
+              id="create-review-issue"
+              aria-describedby="review-help"
+              disabled
+            >
+              Create GitHub review issue · 创建审核 Issue
+            </button>
+            <p class="review-help" id="review-help">
+              This opens GitHub with a safely pre-filled title and draft body. You still choose
+              whether to submit it; submitting an Issue does not publish the website.
+              此按钮只会打开预填页面，仍需由你确认提交；创建 Issue 也不会直接更新网站。
+            </p>
             <p class="action-message" id="action-message" aria-live="polite"></p>
           </section>
         </aside>

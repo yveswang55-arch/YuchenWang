@@ -18,6 +18,14 @@ const knownContentTypes = new Set([
   "background",
   "contact"
 ]);
+const generalDatePattern = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
+const minimumLocaleFields = {
+  hero: ["name", "status", "headline", "summary"],
+  proof: ["label", "value"],
+  project: ["name", "description"],
+  capability: ["title"],
+  background: ["title", "organization"]
+};
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(`Usage: node scripts/validate-v2-content.mjs [content-file] [schema-file]
@@ -120,6 +128,7 @@ function validateDocument(document, schema) {
   const monthPattern = new RegExp(yearMonthPattern);
   const recordIdPattern = new RegExp(idPattern);
   const seenIds = new Map();
+  const seenMixedIds = new Map();
 
   function report(jsonPath, message) {
     errors.push({ path: jsonPath, message });
@@ -194,6 +203,48 @@ function validateDocument(document, schema) {
     });
   }
 
+  function validateGeneralDate(value, jsonPath) {
+    if (value !== null && (typeof value !== "string" || !generalDatePattern.test(value))) {
+      report(jsonPath, "must be null or use YYYY, YYYY-MM, or YYYY-MM-DD");
+    }
+  }
+
+  function validateMinimumLocale(record, localeName, recordPath) {
+    const localePath = `${recordPath}.locales.${localeName}`;
+    const locale = record.locales?.[localeName];
+    if (!isPlainObject(locale)) {
+      report(localePath, "must be an object");
+      return;
+    }
+
+    const fields = record.type === "contact"
+      ? record.kind === "note" ? ["text"] : ["label", "value"]
+      : minimumLocaleFields[record.type] || [];
+    fields.forEach((field) => {
+      if (typeof locale[field] !== "string" || !locale[field].trim()) {
+        report(`${localePath}.${field}`, "must be a non-empty string for this content type");
+      }
+    });
+
+    const arrayFields = {
+      project: ["impact", "tech"],
+      capability: ["items"],
+      background: ["details", "highlights"]
+    }[record.type] || [];
+    arrayFields.forEach((field) => {
+      if (!Object.hasOwn(locale, field)) return;
+      if (!Array.isArray(locale[field])) {
+        report(`${localePath}.${field}`, "must be an array when provided");
+        return;
+      }
+      locale[field].forEach((item, itemIndex) => {
+        if (typeof item !== "string" || !item.trim()) {
+          report(`${localePath}.${field}[${itemIndex}]`, "must be a non-empty string");
+        }
+      });
+    });
+  }
+
   if (mixedCollection) {
     records.forEach((record, index) => {
       const recordPath = `${basePath}[${index}]`;
@@ -206,6 +257,60 @@ function validateDocument(document, schema) {
           `${recordPath}.type`,
           `must be one of: ${[...knownContentTypes].join(", ")}`
         );
+      }
+      if (Object.hasOwn(record, "hidden") && typeof record.hidden !== "boolean") {
+        report(`${recordPath}.hidden`, "must be a boolean");
+      }
+
+      for (const field of ["id", "startDate", "endDate", "locales"]) {
+        if (!Object.hasOwn(record, field)) report(`${recordPath}.${field}`, "is required");
+      }
+
+      if (Object.hasOwn(record, "id")) {
+        if (typeof record.id !== "string" || !record.id.trim() || record.id !== record.id.trim()) {
+          report(`${recordPath}.id`, "must be a non-empty string without outer whitespace");
+        } else if (characterLength(record.id) > 120) {
+          report(`${recordPath}.id`, "must contain no more than 120 characters");
+        } else if (seenMixedIds.has(record.id)) {
+          report(`${recordPath}.id`, `duplicates ${seenMixedIds.get(record.id)}`);
+        } else {
+          seenMixedIds.set(record.id, `${recordPath}.id`);
+        }
+      }
+
+      if (Object.hasOwn(record, "startDate")) {
+        validateGeneralDate(record.startDate, `${recordPath}.startDate`);
+      }
+      if (Object.hasOwn(record, "endDate")) {
+        validateGeneralDate(record.endDate, `${recordPath}.endDate`);
+      }
+      if (
+        typeof record.startDate === "string" &&
+        typeof record.endDate === "string" &&
+        record.endDate < record.startDate
+      ) {
+        report(`${recordPath}.endDate`, "cannot be earlier than startDate");
+      }
+
+      if (!isPlainObject(record.locales)) {
+        report(`${recordPath}.locales`, "must be an object");
+      } else {
+        if (!Object.hasOwn(record.locales, "en")) {
+          report(`${recordPath}.locales.en`, "is required");
+        } else if (knownContentTypes.has(record.type)) {
+          validateMinimumLocale(record, "en", recordPath);
+        }
+        if (Object.hasOwn(record.locales, "zh") && knownContentTypes.has(record.type)) {
+          validateMinimumLocale(record, "zh", recordPath);
+        }
+      }
+
+      if (record.type === "contact" && record.kind !== "note") {
+        if (typeof record.href !== "string" || !record.href.trim()) {
+          report(`${recordPath}.href`, "must be a non-empty string for a contact link");
+        } else if (/[\u0000-\u001f\u007f]/.test(record.href)) {
+          report(`${recordPath}.href`, "must not contain control characters");
+        }
       }
     });
   }
@@ -258,6 +363,10 @@ function validateDocument(document, schema) {
 
     if (Object.hasOwn(record, "current") && typeof record.current !== "boolean") {
       report(`${recordPath}.current`, "must be a boolean");
+    }
+
+    if (Object.hasOwn(record, "hidden") && typeof record.hidden !== "boolean") {
+      report(`${recordPath}.hidden`, "must be a boolean");
     }
 
     if (Object.hasOwn(record, "endDate")) {
@@ -334,7 +443,7 @@ try {
     process.exitCode = 1;
   } else {
     const skippedMessage = skippedCount
-      ? ` ${skippedCount} non-experience item${skippedCount === 1 ? " was" : "s were"} outside this schema and skipped.`
+      ? ` ${skippedCount} non-experience item${skippedCount === 1 ? " also passed" : "s also passed"} the shared runtime contract.`
       : "";
     console.log(
       `Portfolio v2 content is valid: ${recordCount} experience record${recordCount === 1 ? "" : "s"} checked in ${displayPath(contentPath)}.${skippedMessage}`

@@ -38,10 +38,9 @@ export function setText(selector, value) {
 
 export function safeHref(value) {
   const href = String(value || "").trim();
-  if (!href || href === "#" || href.startsWith("//")) return null;
-
-  const schemeMatch = href.match(/^([a-z][a-z\d+.-]*):/i);
-  if (!schemeMatch) return href;
+  if (!href || href === "#" || href.startsWith("//") || /[\u0000-\u001f\u007f]/.test(href)) {
+    return null;
+  }
 
   try {
     const url = new URL(href, window.location.href);
@@ -56,7 +55,11 @@ export function createSafeLink({ className, href, label, value }) {
   const link = createElement("a", {
     className,
     attributes: usableHref
-      ? { href: usableHref, target: usableHref.startsWith("mailto:") || usableHref.startsWith("tel:") ? null : "_blank", rel: "noreferrer" }
+      ? {
+        href: usableHref,
+        target: usableHref.startsWith("mailto:") || usableHref.startsWith("tel:") ? null : "_blank",
+        rel: "noopener noreferrer"
+      }
       : { href: "#", "aria-disabled": "true" }
   });
 

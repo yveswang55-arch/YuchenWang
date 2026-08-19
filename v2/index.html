@@ -5,10 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="A bilingual portfolio for analytics work, client experience, and selected projects."
+      content="Yuchen Wang’s bilingual portfolio of analytics experience, selected projects, and methods."
+    >
+    <link rel="canonical" href="https://yveswang55-arch.github.io/YuchenWang/v2/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yuchen Wang Portfolio">
+    <meta property="og:title" content="Yuchen Wang | Business Analytics Portfolio">
+    <meta
+      property="og:description"
+      content="Yuchen Wang’s bilingual portfolio of analytics experience, selected projects, and methods."
+    >
+    <meta property="og:url" content="https://yveswang55-arch.github.io/YuchenWang/v2/">
+    <meta
+      property="og:image"
+      content="https://yveswang55-arch.github.io/YuchenWang/v2/assets/portfolio-social-card.png"
+    >
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yuchen Wang — Business Analytics Portfolio">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yuchen Wang | Business Analytics Portfolio">
+    <meta
+      name="twitter:description"
+      content="Yuchen Wang’s bilingual portfolio of analytics experience, selected projects, and methods."
+    >
+    <meta
+      name="twitter:image"
+      content="https://yveswang55-arch.github.io/YuchenWang/v2/assets/portfolio-social-card.png"
     >
     <meta name="color-scheme" content="light">
-    <title>Portfolio V2</title>
+    <title>Yuchen Wang | Business Analytics Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -186,10 +214,12 @@
           <div
             class="project-toolbar"
             data-project-toolbar
+            role="group"
             aria-label="Project filters"
             data-ui-aria="a11y.projectFilters"
           ></div>
-          <div class="project-index" data-more-projects>
+          <p class="visually-hidden" role="status" aria-live="polite" data-project-filter-status></p>
+          <div class="project-index" id="project-archive" data-more-projects>
             <div class="collection-placeholder" data-ui="status.loading">Loading project archive…</div>
           </div>
         </div>
@@ -212,11 +242,22 @@
         <span aria-hidden="true"> · </span>
         <span data-ui="footer.note">Designed for clarity and evidence.</span>
       </p>
+      <a
+        class="footer-editor"
+        href="editor/"
+        data-ui="footer.editor"
+        data-ui-aria="a11y.editorDraft"
+      >Experience editor</a>
     </footer>
 
-    <dialog class="project-dialog" data-project-dialog aria-labelledby="project-dialog-title">
+    <dialog
+      class="project-dialog"
+      id="project-dialog"
+      data-project-dialog
+      aria-labelledby="project-dialog-title"
+    >
       <div class="project-dialog__header">
-        <p class="micro-label" id="project-dialog-title" data-ui="projects.title">Project details</p>
+        <p class="micro-label" data-ui="dialog.title">Project details</p>
         <button
           class="icon-button"
           type="button"
